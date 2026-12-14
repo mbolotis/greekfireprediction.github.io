@@ -67,9 +67,9 @@ body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-s
 .pop dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 12px 0 0; }
 .pop dt { color: var(--muted); }
 .pop dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.pop .score { margin-top: 10px; }
-.bar { height: 6px; border-radius: 999px; background: #eee6dc; overflow: hidden; margin-top: 4px; }
-.bar span { display: block; height: 100%; border-radius: 999px; background: var(--c); }
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 12px; }
+.meter span { height: 6px; border-radius: 999px; background: #eee6dc; }
+.meter span.on { background: var(--c); }
 .leaflet-control-attribution { font-size: 10px; }
 .leaflet-control-zoom a { color: var(--ink) !important; }
 

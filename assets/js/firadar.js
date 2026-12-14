@@ -12,8 +12,8 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { forecast: "Πρόγνωση για", updated: "ενημέρωση" },
-    en: { forecast: "Forecast for", updated: "updated" }
+    el: { forecast: "Πρόγνωση για", updated: "ενημέρωση", highest: "Υψηλότερο επίπεδο αύριο" },
+    en: { forecast: "Forecast for", updated: "updated", highest: "Tomorrow's highest level" }
   }[lang];
 
   function el(tag, cls, text) {
@@ -70,8 +70,24 @@
       dist.hidden = false;
     }
 
-    // Highest-risk areas by model score
-    areas.sort(function (a, b) { return b.score - a.score; });
+    // Live number of areas wherever the page mentions it
+    document.querySelectorAll("[data-total]").forEach(function (n) { n.textContent = areas.length; });
+
+    // Highest-risk areas: highest level first; within a level, keep the
+    // order of risk.json (already highest risk first)
+    areas.sort(function (a, b) { return ORDER.indexOf(a.level) - ORDER.indexOf(b.level); });
+
+    // Mark tomorrow's highest level on the risk scale (centre of its segment)
+    var pin = document.getElementById("scale-pin");
+    if (pin) {
+      var top = areas[0];
+      pin.textContent = TEXT.highest + ": " + LABELS[top.level] + " · " + (lang === "el" ? top.name_el : top.name_en);
+      pin.style.left = (90 - ORDER.indexOf(top.level) * 20) + "%";
+      if (top.level === "very-low") pin.style.transform = "translateX(-14px)";
+      else if (top.level === "very-high") pin.style.transform = "translateX(calc(-100% + 14px))";
+      pin.hidden = false;
+    }
+
     var list = summary.querySelector(".top ol");
     if (list) {
       list.textContent = "";

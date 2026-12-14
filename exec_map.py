@@ -223,21 +223,27 @@ def main():
             "lat": CITIES[city][0],
             "lon": CITIES[city][1],
             "level": risk_level(score),
-            "score": round(score, 3),
+            "_score": score,  # used only for ordering; not published
             "hour": hours[worst],
             **weather[worst],
         })
-        print(f"{name_en}: worst hour {hours[worst]}, score {score:.3f} ({risk_level(score)})")
+        print(f"{name_en}: worst hour {hours[worst]}, {risk_level(score)}")
 
     if len(failed) > MAX_FAILURE_RATIO * len(names):
         sys.exit(f"{len(failed)}/{len(names)} areas failed; keeping the previous {OUTPUT}")
+
+    # Highest risk first. The raw scores and class thresholds stay internal:
+    # only the level is published.
+    areas.sort(key=lambda a: -a["_score"])
+    for a in areas:
+        del a["_score"]
 
     result = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "forecast_date": max(dates),
         "hours": "07:00-18:00",
-        "levels": [{"key": key, "max": upper} for upper, key in RISK_LEVELS],
-        "areas": sorted(areas, key=lambda a: -a["score"]),
+        "levels": [key for _, key in RISK_LEVELS],
+        "areas": areas,
         "failed": failed,
     }
     with open(OUTPUT, "w", encoding="utf-8") as f:

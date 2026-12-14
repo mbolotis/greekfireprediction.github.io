@@ -20,7 +20,7 @@
       temp: "Θερμοκρασία",
       wind: "Άνεμος",
       dew: "Σημείο δρόσου",
-      score: "Βαθμολογία μοντέλου",
+      level: "Επίπεδο κινδύνου",
       error: "Δεν ήταν δυνατή η φόρτωση των δεδομένων του χάρτη. Δοκιμάστε ξανά σε λίγο.",
       region: "Χάρτης κινδύνου πυρκαγιάς",
       levels: { "very-low": "Πολύ χαμηλός", "low": "Χαμηλός", "medium": "Μέτριος", "high": "Υψηλός", "very-high": "Πολύ υψηλός" },
@@ -36,7 +36,7 @@
       temp: "Temperature",
       wind: "Wind",
       dew: "Dew point",
-      score: "Model score",
+      level: "Risk level",
       error: "The map data could not be loaded. Please try again shortly.",
       region: "Wildfire risk map",
       levels: { "very-low": "Very low", "low": "Low", "medium": "Medium", "high": "High", "very-high": "Very high" },
@@ -104,7 +104,9 @@
 
   function popupHtml(a) {
     var name = lang === "en" ? a.name_en : a.name_el;
-    var pct = Math.round(a.score * 100);
+    var rank = 5 - ORDER.indexOf(a.level);   // 1 = very low … 5 = very high
+    var steps = "";
+    for (var i = 1; i <= 5; i++) steps += '<span class="' + (i <= rank ? "on" : "") + '"></span>';
     return '<div class="pop ' + a.level + '">' +
       "<h3>" + esc(name) + "</h3>" +
       '<span class="chip">' + esc(T.levels[a.level]) + "</span>" +
@@ -114,8 +116,7 @@
       "<dt>" + T.wind + "</dt><dd>" + num(a.wind_kmh) + " km/h</dd>" +
       "<dt>" + T.dew + "</dt><dd>" + num(a.dew_c, 1) + " °C</dd>" +
       "</dl>" +
-      '<div class="score"><dl style="margin:0"><dt>' + T.score + "</dt><dd>" + pct + "%</dd></dl>" +
-      '<div class="bar"><span style="width:' + pct + '%"></span></div></div>' +
+      '<div class="meter" role="img" aria-label="' + esc(T.level + ": " + T.levels[a.level]) + '">' + steps + "</div>" +
       "</div>";
   }
 
@@ -135,7 +136,7 @@
     if (!areas.length) return showError();
 
     // Lowest risk first, so higher-risk markers sit on top
-    areas.sort(function (a, b) { return a.score - b.score; });
+    areas.sort(function (a, b) { return ORDER.indexOf(b.level) - ORDER.indexOf(a.level); });
     areas.forEach(function (a) {
       var name = lang === "en" ? a.name_en : a.name_el;
       var r = RADIUS[a.level];
