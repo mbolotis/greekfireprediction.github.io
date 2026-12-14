@@ -12,8 +12,10 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο" },
-    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level" }
+    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο",
+      offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου). Το μοντέλο δεν λαμβάνει υπόψη την εποχή, γι' αυτό τα επίπεδα αυτή την περίοδο μπορεί να υπερεκτιμούν τον κίνδυνο." },
+    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level",
+      offseason: "Outside the fire season (1 May – 31 October). The model does not account for the season, so levels at this time of year may overstate the risk." }
   }[lang];
 
   // Level with the word "risk", e.g. "Μέτριος κίνδυνος" / "Medium risk"
@@ -105,6 +107,17 @@
 
     // Forecast date and update time, in Greek time
     var updated = summary.querySelector(".updated");
+    // Outside the fire season (1 May – 31 October) the model, which has no
+    // notion of season, tends to overstate risk: say so.
+    var off = summary.querySelector(".offseason");
+    if (off && data.forecast_date) {
+      var month = parseInt(data.forecast_date.slice(5, 7), 10);
+      if (month < 5 || month > 10) {
+        off.querySelector("span").textContent = TEXT.offseason;
+        off.hidden = false;
+      }
+    }
+
     // Hero title: the forecast date, e.g. "για τις 15 Δεκεμβρίου 2026"
     var heroDate = document.querySelector("[data-hero-date]");
     if (heroDate && data.forecast_date) {

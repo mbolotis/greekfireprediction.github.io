@@ -14,6 +14,7 @@
       title: "Κίνδυνος πυρκαγιάς",
       legend: "Επίπεδο κινδύνου",
       forecastFor: "Πρόγνωση για",
+      offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου). Το μοντέλο δεν λαμβάνει υπόψη την εποχή, γι' αυτό τα επίπεδα αυτή την περίοδο μπορεί να υπερεκτιμούν τον κίνδυνο.",
       updated: "Ενημέρωση",
       areas: "περιοχές",
       hour: "Πιο επικίνδυνη ώρα",
@@ -31,6 +32,7 @@
       title: "Wildfire risk",
       legend: "Risk level",
       forecastFor: "Forecast for",
+      offseason: "Outside the fire season (1 May – 31 October). The model does not account for the season, so levels at this time of year may overstate the risk.",
       updated: "Updated",
       areas: "areas",
       hour: "Riskiest hour",
@@ -170,6 +172,13 @@
     document.getElementById("updated").textContent = T.updated + ": " +
       new Intl.DateTimeFormat(T.locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Athens" }).format(updated) +
       " · " + areas.length + " " + T.areas;
+    // Outside the fire season (1 May – 31 October) the model overstates risk
+    var month = parseInt(data.forecast_date.slice(5, 7), 10);
+    if (month < 5 || month > 10) {
+      var off = document.getElementById("offseason");
+      off.textContent = T.offseason;
+      off.hidden = false;
+    }
     document.getElementById("title").hidden = false;
 
     // Legend with counts
