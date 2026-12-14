@@ -1,185 +1,220 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-	Link for BU: https://html5up.net/hyperspace
--->
+<!DOCTYPE html>
 <html lang="el">
-	<head>
-		<title>FiRadar - The Fire Prediction Monitoring Tool for Greece</title>
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-5FWRG1N3TB"></script>
-		<script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());
-		
-		  gtag('config', 'G-5FWRG1N3TB');
-		</script>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="FiRadar is a fire prevention application that continuously monitors areas in Greece in near real-time, providing up-to-date information regarding their risk level.">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css"/></noscript>
-		<link rel="shortcut icon" href="assets/icon/favicon.ico" type="image/x-icon">
-		<link rel="icon" href="assets/icon/favicon.ico" type="image/x-icon">
-		<!-- Custom CSS styles for flag icons -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FiRadar · Πρόβλεψη κινδύνου πυρκαγιάς για την Ελλάδα</title>
+  <meta name="description" content="Το FiRadar εκτιμά τον κίνδυνο πυρκαγιάς της επόμενης ημέρας σε περιοχές της Ελλάδας, συνδυάζοντας την πρόγνωση καιρού με ένα νευρωνικό δίκτυο. Ενημέρωση κάθε 6 ώρες." />
+  <meta property="og:title" content="FiRadar · Πρόβλεψη κινδύνου πυρκαγιάς για την Ελλάδα" />
+  <meta property="og:description" content="Ο κίνδυνος πυρκαγιάς για αύριο, περιοχή προς περιοχή. Ενημέρωση κάθε 6 ώρες." />
+  <meta property="og:url" content="https://www.firadar.gr/" />
+  <meta property="og:locale" content="el_GR" />
+  <meta name="theme-color" content="#faf6f0" />
+  <link rel="alternate" hreflang="el" href="https://www.firadar.gr/" />
+  <link rel="alternate" hreflang="en" href="https://www.firadar.gr/index_en.html" />
+  <link rel="icon" href="assets/icon/favicon.ico" type="image/x-icon" />
 
-	</head>
-	<body class="is-preload" style="font-family:Lucida Sans Unicode;">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+  <link rel="stylesheet" href="assets/css/firadar.css" />
 
-		<!-- Sidebar -->
-			<section id="sidebar">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FWRG1N3TB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5FWRG1N3TB');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#map">Μετάβαση στον χάρτη</a>
 
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Αρχικη</a></li>
-							<li><a href="#one">Σκοπος</a></li>
-							<li><a href="#two">FAQ</a></li>
-							<li><a href="#three">Επικοινωνια</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
-	
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="FiRadar, αρχική">
+        <span class="brand-mark" aria-hidden="true"><i class="fas fa-fire-alt"></i></span>
+        FiRadar
+      </a>
+      <nav class="nav" aria-label="Κύρια πλοήγηση">
+        <a href="#map">Χάρτης</a>
+        <a href="#how">Πώς λειτουργεί</a>
+        <a href="#levels">Επίπεδα κινδύνου</a>
+        <a href="#about">Σχετικά</a>
+        <a href="#contact">Επικοινωνία</a>
+      </nav>
+      <div class="lang" aria-label="Γλώσσα">
+        <span aria-current="true" lang="el">ΕΛ</span>
+        <a href="index_en.html" lang="en" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<header style="text-align:center;">
-							<div id="language-toggle"><br><br>
-								<a href="index_en.html" id="english-flag" class="flag-icon" data-lang="en">
-									<img src="/assets/english-flag.png" alt="English Flag" width="20px" height="20px">
-								</a>
-								<u><a href="#" id="greek-flag" class="flag-icon" data-lang="el"></u>
-									<u><img src="/assets/greek-flag.png" alt="Greek Flag" width="30px" height="30px" style="margin-left: 10px;"></u>
-								</a>
-							</div>
-						</header>
-						<div class="inner" style="text-align:center; width: 100%; max-width: 100%; margin: 0 auto;">
-							<h1 style="text-align:center">FiRadar - Ελλάδα</h1>
-							<br>
-							<h2>Ένα εργαλείο πρόβλεψης του επιπέδου κινδύνου για δασικές πυρκαγιές στην Ελληνική επικράτεια</h2>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Πρόβλεψη κινδύνου πυρκαγιάς · Ελλάδα</span>
+        <h1>Πού αυξάνεται ο κίνδυνος <em>πυρκαγιάς</em> αύριο.</h1>
+        <p class="lede">Το FiRadar συνδυάζει την πρόγνωση καιρού της επόμενης ημέρας με ένα νευρωνικό δίκτυο, εκπαιδευμένο σε ιστορικά δεδομένα πυρκαγιών, και εκτιμά το επίπεδο κινδύνου για κάθε περιοχή.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#map"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Δείτε τον χάρτη</a>
+          <a class="btn btn-ghost" href="#how">Πώς λειτουργεί</a>
+        </div>
+        <ul class="facts">
+          <li><i class="fas fa-sync-alt" aria-hidden="true"></i> Ενημέρωση κάθε 6 ώρες</li>
+          <li><i class="fas fa-clock" aria-hidden="true"></i> Πρόγνωση για αύριο, 07:00–18:00</li>
+          <li><i class="fas fa-layer-group" aria-hidden="true"></i> 5 επίπεδα κινδύνου</li>
+        </ul>
+      </div>
+    </section>
 
-							<!--
-							<ul class="actions">
-								<li><b><a href="map.html" class="button scrolly">Περιηγηση στο χαρτη <i class="fas fa-external-link-alt"></i></a></b></li>
-							</ul>
-							-->
+    <section class="map-section" id="map" aria-labelledby="map-title">
+      <div class="wrap map-grid">
+        <div class="card map-card">
+          <a class="map-open" href="map.html" target="_blank" rel="noopener">Πλήρης οθόνη <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <iframe src="map.html" title="Χάρτης κινδύνου πυρκαγιάς για αύριο" loading="lazy"></iframe>
+        </div>
 
-							<!-- <iframe src="map.html" width="100%" height="450" frameborder="1"></iframe> -->
-							<iframe src="map.html" width="100%" height="500" frameborder="1"></iframe>
+        <aside class="card summary" id="risk-summary" aria-labelledby="map-title">
+          <div>
+            <h2 id="map-title">Η εικόνα για αύριο</h2>
+            <p class="updated" hidden>Τελευταία ενημέρωση: <time></time></p>
+          </div>
+          <div class="dist" hidden aria-hidden="true"></div>
+          <ul class="levels">
+            <li><span class="sw very-high"></span><span>Πολύ υψηλός</span><span class="n" data-count="very-high">–</span></li>
+            <li><span class="sw high"></span><span>Υψηλός</span><span class="n" data-count="high">–</span></li>
+            <li><span class="sw medium"></span><span>Μέτριος</span><span class="n" data-count="medium">–</span></li>
+            <li><span class="sw low"></span><span>Χαμηλός</span><span class="n" data-count="low">–</span></li>
+            <li><span class="sw very-low"></span><span>Πολύ χαμηλός</span><span class="n" data-count="very-low">–</span></li>
+          </ul>
+          <div class="top" hidden>
+            <h3>Υψηλότερος κίνδυνος</h3>
+            <ol></ol>
+          </div>
+          <p class="note">Περάστε τον δείκτη πάνω από μια περιοχή του χάρτη, ή πατήστε την, για να δείτε το επίπεδο κινδύνου της.</p>
+        </aside>
+      </div>
+    </section>
 
-						</div>
-					</section>
+    <section class="notice" aria-label="Σημαντική σημείωση">
+      <div class="wrap">
+        <div class="card">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <p><strong>Ενδεικτική εκτίμηση, όχι επίσημη πρόγνωση.</strong> Για τον επίσημο Χάρτη Πρόβλεψης Κινδύνου Πυρκαγιάς δείτε τη <a href="https://civilprotection.gov.gr/" target="_blank" rel="noopener">Γενική Γραμματεία Πολιτικής Προστασίας</a>. Αν δείτε φωτιά, καλέστε αμέσως το <strong>112</strong> ή την Πυροσβεστική στο <strong>199</strong>.</p>
+        </div>
+      </div>
+    </section>
 
-				<!-- One -->
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<div class="content">
-								<div class="inner"> 
-									<h2>Σκοπός</h2>
-										<p style="color:white; font-size:20px;">
-											Το <b>FiRadar</b> είναι μια εφαρμογή πυροπροστασίας που παρακολουθεί συνεχώς επιλεγμένες περιοχές στην Ελλάδα σε σχεδόν πραγματικό χρόνο, παρέχοντας ενημερωμένες πληροφορίες σχετικά με το επίπεδο επικινδυνότητάς τους.
-											<br>Το <b>FiRadar</b> παρέχει στους υπεύθυνους λήψης αποφάσεων πολύτιμες γνώσεις ώστε να λαμβάνουν μέτρα για την πρόληψη των πυρκαγιών και την κατανομή των πόρων. Αξιοποιώντας προηγμένες αναλύσεις, μηχανική μάθηση, αλγόριθμους τεχνητής νοημοσύνης και εργαλεία οπτικοποίησης, η εφαρμογή βοηθά στην ανάπτυξη αποτελεσματικών στρατηγικών διαχείρισης πυρκαγιάς και στη βελτίωση της απόκρισης έκτακτης ανάγκης.
-										</p>
-							</div>
-						</section>
-					</section>
+    <section class="section alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Πώς λειτουργεί</p>
+          <h2 id="how-title">Από την πρόγνωση καιρού στον χάρτη, κάθε 6 ώρες</h2>
+          <p>Όλη η διαδικασία είναι αυτοματοποιημένη, χωρίς ανθρώπινη παρέμβαση.</p>
+        </div>
+        <ol class="steps">
+          <li class="card">
+            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+            <h3>Πρόγνωση καιρού</h3>
+            <p>Για κάθε περιοχή λαμβάνεται η ωριαία πρόγνωση της επόμενης ημέρας, 07:00–18:00: θερμοκρασία, ταχύτητα ανέμου και σημείο δρόσου.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-brain" aria-hidden="true"></i>
+            <h3>Νευρωνικό δίκτυο</h3>
+            <p>Ένα νευρωνικό δίκτυο, εκπαιδευμένο σε ιστορικά περιστατικά πυρκαγιών στην Ελλάδα και τα αντίστοιχα καιρικά δεδομένα, εκτιμά τον κίνδυνο για κάθε ώρα.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-temperature-high" aria-hidden="true"></i>
+            <h3>Η πιο επικίνδυνη ώρα</h3>
+            <p>Για κάθε περιοχή κρατείται η ώρα με τον υψηλότερο κίνδυνο, που κατατάσσεται σε ένα από πέντε επίπεδα.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i>
+            <h3>Αυτόματη ενημέρωση</h3>
+            <p>Ο χάρτης ξαναδημιουργείται αυτόματα κάθε 6 ώρες με το GitHub Actions και δημοσιεύεται εδώ.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-				<!-- Two -->
-					<!-- <section id="two" class="wrapper style3 fade-up"> -->
-					<section id="two" class="wrapper style2 fade-up">
-						<div class="inner">
-							<h2>Συχνές Ερωτήσεις</h2>
-							<div class="features">
-								<section>
-									<span class="icon solid major fa-cog"></span>
-									<h2><u>Πως λειτουργεί ?</u></h2>
-										<ul>
-											<li style="color:white; font-size:20px">Ανάκτηση δεδομένων καιρού για κάθε επιλεγμένη περιοχή. </li>
-											<li style="color:white; font-size:20px">Εισαγωγή των δεδομένων στο αναπτυγμένο μοντέλο Τεχνητού Νευρωνικού Δικτύου. </li>
-											<li style="color:white; font-size:20px">Το μοντέλο υπολογίζει το επίπεδο κινδύνου πυρκαγιάς για κάθε περιοχή.</li>
-											<li style="color:white; font-size:20px">Ενημέρωση του χάρτη με βάσει των αποτελεσμάτων και κατηγοριοποίηση των πόλεων σε τέσσερις κατηγορίες κινδύνου.  </li>
-											<li style="color:white; font-size:20px">Η διαδικασία είναι αυτοματοποιημένη και επανεκτελείται κάθε τέσσερις ώρες. </li>
-										</ul>
-								</section>
-								<section>
-									<span class="icon solid major fa-code"></span>
-									<h2><u>Πως υλοποιήθηκε ?</u></h2>
-									<p style="color:white;">
-										<ol style="color:white;">
-											<li style="font-size:20px">Συλλέχθηκαν δεδομένα για περιστατικά πυρκαγιάς στην Ελλάδα καθώς και θερμοκρασία, ταχύτητα ανέμου και σημείο δρόσου.</li>
-											<li style="font-size:20px">Αναπτύχθηκε ένα μοντέλο τεχνητού νευρωνικού δικτύου χρησιμοποιώντας τα δεδομένα που συλλέχθηκαν.</li>
-											<li style="font-size:20px">Αντλείται η τρέχουσα θερμοκρασία, η ταχύτητα του ανέμου και το σημείο δρόσου για κάθε περιοχή για εισαγωγή στο μοντέλο και ταξινομούνται οι περιοχές με βάση το επίπεδο κινδύνου τους.</li>
-											<li style="font-size:20px">Εμφάνιση των πληροφοριών σε έναν δυναμικό χάρτη.</li>
-										</ol>									
-									</p>
-								</section>
-								<section>
-									<span class="icon solid major fas fa-tools"></span>
-									<h2><u>Ποια εργαλεία χρησιμοποιήθηκαν ?</u></h2>
-									<p style="color:white; font-size:20px;">
-										Ο κώδικας υλοποίησης γράφτηκε στην Python 3.8 χρησιμοποιώντας τις ακόλουθες βιβλιοθήκες:
-										<ul>
-											<li style="color:white; font-size:20px"><b>Numpy και Pandas:</b> Για επεξεργασία δεδομένων.  </li>
-											<li style="color:white; font-size:20px"><b>Sklearn, Tensorflow, Keras:</b> Για την εφαρμογή διαφόρων αλγορίθμων μηχανικής μάθησης. </li>
-											<li style="color:white; font-size:20px"><b>Folium:</b> Για την απεικόνιση των αποτελεσμάτων σε έναν δυναμικό χάρτη. </li>
-											<li style="color:white; font-size:20px"><b>BeautifulSoup και Requests:</b> Για τη διαδικασία απόξεσης ιστού. </li>
-										</ul>									
-									</p>
-								</section>
-								<section>
-									<span class="icon solid major fas fa-info-circle"></span>
-									<h2><u>Στοιχεία</u></h2>
-									<p style="color:white; font-size:20px;">
-										Συλλέχθηκαν ιστορικά στοιχεία για τις πυρκαγιές που εκδηλώθηκαν στην Ελλάδα, μαζί με καιρικά δεδομένα. Χρησιμοποιήθηκαν διάφορες τεχνικές εξόρυξης δεδομένων για τη μετατροπή των δεδομένων σε πολύτιμες πληροφορίες. Αναπτύχθηκαν και αξιολογήθηκαν προσεκτικά πολλαπλά μοντέλα Μηχανικής Μάθησης, οδηγώντας στην επιλογή του μοντέλου Τεχνητού Νευρωνικού Δικτύου, το οποίο έδειξε τα πιο ελπιδοφόρα αποτελέσματα. Για τη διατήρηση ενημερωμένων πληροφοριών, τα τρέχοντα δεδομένα καιρού για κάθε πόλη ανακτώνται μέσω της διαδικασίας Web Scraping και τροφοδοτούνται στο μοντέλο. Τα αποτελέσματα του μοντέλου ταξινομούνται σε τέσσερις κατηγορίες κινδύνου και ο δυναμικός χάρτης ενημερώνεται κάθε τέσσερις ώρες.
-									</p>
-								</section>
-							</div>
-						</div>
-					</section>
+    <section class="section" id="levels" aria-labelledby="levels-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Επίπεδα κινδύνου</p>
+          <h2 id="levels-title">Τι σημαίνουν τα χρώματα</h2>
+          <p>Το μοντέλο δίνει μια βαθμολογία από 0 έως 100% για κάθε περιοχή. Η βαθμολογία αντιστοιχεί σε πέντε επίπεδα:</p>
+        </div>
+        <div class="scale">
+          <div><span class="bar sw very-low"></span><strong>Πολύ χαμηλός</strong><span>έως 15%</span></div>
+          <div><span class="bar sw low"></span><strong>Χαμηλός</strong><span>15–30%</span></div>
+          <div><span class="bar sw medium"></span><strong>Μέτριος</strong><span>30–50%</span></div>
+          <div><span class="bar sw high"></span><strong>Υψηλός</strong><span>50–60%</span></div>
+          <div><span class="bar sw very-high"></span><strong>Πολύ υψηλός</strong><span>πάνω από 60%</span></div>
+        </div>
+      </div>
+    </section>
 
-				<!-- Three -->
-					<section id="three" class="wrapper style1 fade-up"><br>
-						<div class="inner">
-							<h2>Επικοινωνία</h2>
-							<div class="split style1">
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>
-												<a href="mailto:michael-94@windowslive.com" class="fa fa-envelope" aria-hidden="true"> Email</a>
-											</h3>
-										</li>
-										<li>
-											<h3>
-												<a href="https://www.linkedin.com/in/michael-bolotis/" class="icon brands fa-linkedin" target="_blank"> LinkedIn</a>
-											</h3>
-										</li>
-										<li>
-											<h3>
-												<a href="https://github.com/mbolotis" class="icon brands fa-github" target="_blank"> GitHub</a>
-											</h3>
-										</li>
-									</ul>
-								</section>
-							</div>
-						</div>
-					</section>
+    <section class="section alt" id="about" aria-labelledby="about-title">
+      <div class="wrap two-col">
+        <div class="prose">
+          <p class="kicker">Σχετικά</p>
+          <h2 id="about-title">Ένα ανοιχτό εργαλείο για τον κίνδυνο πυρκαγιάς</h2>
+          <p>Οι δασικές πυρκαγιές είναι ένα από τα σοβαρότερα και πιο επίμονα προβλήματα της Ελλάδας. Το FiRadar δείχνει πώς δημόσια δεδομένα καιρού και ιστορικά δεδομένα πυρκαγιών μπορούν να συνδυαστούν με μηχανική μάθηση, ώστε να υπάρχει μια γρήγορη, οπτική εικόνα του κινδύνου σε όλη τη χώρα.</p>
+          <p>Δοκιμάστηκαν διάφορα μοντέλα μηχανικής μάθησης (δέντρα απόφασης, random forest, naive Bayes, SVM) και επιλέχθηκε το νευρωνικό δίκτυο, που έδωσε τα καλύτερα αποτελέσματα. Ο κώδικας είναι ανοιχτός στο <a href="https://github.com/mbolotis/greekfireprediction.github.io" target="_blank" rel="noopener">GitHub</a> με άδεια Apache-2.0.</p>
+          <ul class="stack" aria-label="Τεχνολογίες">
+            <li>Python</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li>
+            <li>Folium / Leaflet</li><li>WeatherAPI</li><li>GitHub Actions</li><li>GitHub Pages</li>
+          </ul>
+        </div>
 
-			</div>
-		<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/jquery.scrollex.min.js"></script>
-		<script src="assets/js/jquery.scrolly.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+        <div class="faq">
+          <p class="kicker">Συχνές ερωτήσεις</p>
+          <details>
+            <summary>Πόσο συχνά ενημερώνεται ο χάρτης;</summary>
+            <p>Κάθε 6 ώρες. Κάθε ενημέρωση χρησιμοποιεί την πιο πρόσφατη πρόγνωση καιρού για την επόμενη ημέρα.</p>
+          </details>
+          <details>
+            <summary>Είναι επίσημη πρόγνωση;</summary>
+            <p>Όχι. Το FiRadar είναι ενδεικτικό εργαλείο. Ο επίσημος Χάρτης Πρόβλεψης Κινδύνου Πυρκαγιάς εκδίδεται καθημερινά από τη Γενική Γραμματεία Πολιτικής Προστασίας.</p>
+          </details>
+          <details>
+            <summary>Τι λαμβάνει υπόψη το μοντέλο;</summary>
+            <p>Θερμοκρασία, ταχύτητα ανέμου και σημείο δρόσου. Δεν λαμβάνει υπόψη τη βλάστηση, την ξηρασία των προηγούμενων ημερών ή την εποχή, γι' αυτό τα αποτελέσματα πρέπει να διαβάζονται ως ενδεικτικά.</p>
+          </details>
+          <details>
+            <summary>Γιατί κάποιες περιοχές λείπουν από τον χάρτη;</summary>
+            <p>Ο χάρτης καλύπτει επιλεγμένες περιοχές. Αν η πρόγνωση καιρού για μια περιοχή δεν είναι διαθέσιμη, η περιοχή παραλείπεται μέχρι την επόμενη ενημέρωση.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-	</body>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Επικοινωνία</p>
+          <h2 id="contact-title">Ιδέες, σχόλια ή συνεργασία;</h2>
+          <p>Θα χαρώ να τα ακούσω.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michael-94@windowslive.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+          <a href="https://www.linkedin.com/in/michael-bolotis/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://github.com/mbolotis" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>FiRadar · Ανοιχτός κώδικας, άδεια Apache-2.0</span>
+      <span>Δεδομένα χάρτη © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Καιρός: <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/firadar.js"></script>
+</body>
 </html>

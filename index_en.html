@@ -1,182 +1,220 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-	Link for BU: https://html5up.net/hyperspace
--->
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<title>FiRadar - The Fire Prediction Monitoring Tool for Greece</title>
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-5FWRG1N3TB"></script>
-		<script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());
-		
-		  gtag('config', 'G-5FWRG1N3TB');
-		</script>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="FiRadar is a fire prevention application that continuously monitors areas in Greece in near real-time, providing up-to-date information regarding their risk level.">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css"/></noscript>
-		<link rel="shortcut icon" href="assets/icon/favicon.ico" type="image/x-icon">
-		<link rel="icon" href="assets/icon/favicon.ico" type="image/x-icon">
-		<!-- Custom CSS styles for flag icons -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FiRadar · Wildfire risk forecast for Greece</title>
+  <meta name="description" content="FiRadar estimates tomorrow's wildfire risk across Greece by combining the weather forecast with a neural network. Updated every 6 hours." />
+  <meta property="og:title" content="FiRadar · Wildfire risk forecast for Greece" />
+  <meta property="og:description" content="Tomorrow's wildfire risk, area by area. Updated every 6 hours." />
+  <meta property="og:url" content="https://www.firadar.gr/index_en.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="theme-color" content="#faf6f0" />
+  <link rel="alternate" hreflang="el" href="https://www.firadar.gr/" />
+  <link rel="alternate" hreflang="en" href="https://www.firadar.gr/index_en.html" />
+  <link rel="icon" href="assets/icon/favicon.ico" type="image/x-icon" />
 
-	</head>
-	<body class="is-preload" style="font-family:Lucida Sans Unicode;">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+  <link rel="stylesheet" href="assets/css/firadar.css" />
 
-		<!-- Sidebar -->
-			<section id="sidebar">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FWRG1N3TB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5FWRG1N3TB');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#map">Skip to the map</a>
 
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Home</a></li>
-							<li><a href="#one">Scope</a></li>
-							<li><a href="#two">FAQ</a></li>
-							<li><a href="#three">Contacts</a></li>
-						</ul>
-					</nav>
-				</div>
-			</section>
-	
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="FiRadar, home">
+        <span class="brand-mark" aria-hidden="true"><i class="fas fa-fire-alt"></i></span>
+        FiRadar
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#map">Map</a>
+        <a href="#how">How it works</a>
+        <a href="#levels">Risk levels</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="lang" aria-label="Language">
+        <a href="index.html" lang="el" hreflang="el">ΕΛ</a>
+        <span aria-current="true" lang="en">EN</span>
+      </div>
+    </div>
+  </header>
 
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<header style="text-align:center;">
-							<div id="language-toggle"><br><br>
-								<a href="#" id="english-flag" class="flag-icon" data-lang="en">
-									<img src="/assets/english-flag.png" alt="English Flag" width="30px" height="30px">
-								</a>
-								<u><a href="index.html" id="greek-flag" class="flag-icon" data-lang="el"></u>
-									<u><img src="/assets/greek-flag.png" alt="Greek Flag" width="20px" height="20px" style="margin-left: 10px;"></u>
-								</a>
-							</div>
-						</header>
-						<div class="inner">
-							<h1 style="text-align:center">FiRadar - Greece</h1>
-							<br>
-							<h2>A tool that predicts the risk level of wildfires in Greek regions </h2>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Wildfire risk forecast · Greece</span>
+        <h1>Where wildfire risk is <em>rising</em> tomorrow.</h1>
+        <p class="lede">FiRadar combines tomorrow's weather forecast with a neural network trained on historical wildfire data, and estimates the risk level for each area of Greece.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#map"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> View the map</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <ul class="facts">
+          <li><i class="fas fa-sync-alt" aria-hidden="true"></i> Updated every 6 hours</li>
+          <li><i class="fas fa-clock" aria-hidden="true"></i> Forecast for tomorrow, 07:00–18:00</li>
+          <li><i class="fas fa-layer-group" aria-hidden="true"></i> 5 risk levels</li>
+        </ul>
+      </div>
+    </section>
 
-							<!--
-							<ul class="actions">
-								<li><b><a href="map.html" class="button scrolly">Navigate to the map  <i class="fas fa-external-link-alt"></i></a></b></li>
-							</ul>
-							-->
-							<iframe src="map.html" width="100%" height="500" frameborder="1"></iframe>
-						</div>
-					</section>
+    <section class="map-section" id="map" aria-labelledby="map-title">
+      <div class="wrap map-grid">
+        <div class="card map-card">
+          <a class="map-open" href="map.html" target="_blank" rel="noopener">Full screen <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <iframe src="map.html" title="Wildfire risk map for tomorrow" loading="lazy"></iframe>
+        </div>
 
-				<!-- One -->
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<div class="content">
-								<div class="inner"> 
-									<h2>Scope</h2>
-										<p style="color:white; font-size:20px;">
-											<b>FiRadar</b> is a fire prevention application that continuously monitors areas in Greece in near real-time, providing up-to-date information regarding their risk level.
-											<br><b>FiRadar</b> empowers decision-makers with valuable insights to take proactive measures in fire prevention and resource allocation. By leveraging advanced analytics, machine learning, artificial intelligence algorithms and visualization tools, the application assists in developing effective fire management strategies and enhancing emergency response.
-										</p>
-							</div>
-						</section>
-					</section>
+        <aside class="card summary" id="risk-summary" aria-labelledby="map-title">
+          <div>
+            <h2 id="map-title">Tomorrow at a glance</h2>
+            <p class="updated" hidden>Last updated: <time></time></p>
+          </div>
+          <div class="dist" hidden aria-hidden="true"></div>
+          <ul class="levels">
+            <li><span class="sw very-high"></span><span>Very high</span><span class="n" data-count="very-high">–</span></li>
+            <li><span class="sw high"></span><span>High</span><span class="n" data-count="high">–</span></li>
+            <li><span class="sw medium"></span><span>Medium</span><span class="n" data-count="medium">–</span></li>
+            <li><span class="sw low"></span><span>Low</span><span class="n" data-count="low">–</span></li>
+            <li><span class="sw very-low"></span><span>Very low</span><span class="n" data-count="very-low">–</span></li>
+          </ul>
+          <div class="top" hidden>
+            <h3>Highest risk</h3>
+            <ol></ol>
+          </div>
+          <p class="note">Hover over or tap an area on the map to see its risk level.</p>
+        </aside>
+      </div>
+    </section>
 
-				<!-- Two -->
-					<!-- <section id="two" class="wrapper style3 fade-up"> -->
-					<section id="two" class="wrapper style2 fade-up">
-						<div class="inner">
-							<h2>FAQ</h2>
-							<div class="features">
-								<section>
-									<span class="icon solid major fa-cog"></span>
-									<h2><u>How it works ?</u></h2>
-										<ul>
-											<li style="color:white; font-size:20px">Retrieve weather data for each selected area. </li>
-											<li style="color:white; font-size:20px">Input the data into the developed Artificial Neural Network model. </li>
-											<li style="color:white; font-size:20px">The model generates the fire risk level for each area.</li>
-											<li style="color:white; font-size:20px">Update the map based on the results and categorize the cities into four risk classes.  </li>
-											<li style="color:white; font-size:20px">The entire process is automated and repeated every four hours. </li>
-										</ul>
-								</section>
-								<section>
-									<span class="icon solid major fa-code"></span>
-									<h2><u>How was it implemented ?</u></h2>
-									<p style="color:white;">
-										<ol style="color:white;">
-											<li style="font-size:20px">Collect past data for fire incidents in Greece as well as temperature, wind speed and dew point.</li>
-											<li style="font-size:20px">Develop an Artificial Neural Network model using the collected data.</li>
-											<li style="font-size:20px">Scrape the current temperature, wind speed, and dew point for each area to input into the model and classify the areas based on their risk level.</li>
-											<li style="font-size:20px">Display the information on a dynamic map.</li>
-										</ol>									
-									</p>
-								</section>
-								<section>
-									<span class="icon solid major fas fa-tools"></span>
-									<h2><u>Which tools does it use ?</u></h2>
-									<p style="color:white; font-size:20px;">
-										Implementation code was written in Python 3.8 using the following libraries:
-										<ul>
-											<li style="color:white; font-size:20px"><b>Numpy and Pandas:</b> For data processing.  </li>
-											<li style="color:white; font-size:20px"><b>Sklearn, Tensorflow, Keras:</b> For implementing various machine learning algorithms. </li>
-											<li style="color:white; font-size:20px"><b>Folium:</b> To visualize the results on a dynamic map. </li>
-											<li style="color:white; font-size:20px"><b>BeautifulSoup and Requests:</b> For the web scraping process. </li>
-										</ul>									
-									</p>
-								</section>
-								<section>
-									<span class="icon solid major fas fa-info-circle"></span>
-									<h2><u>Details</u></h2>
-									<p style="color:white; font-size:20px;">
-										Historical data on wildfires that occurred in Greece, along with weather data, was collected. Various data mining techniques were employed to convert the data into valuable information. Multiple Machine Learning models were developed and carefully evaluated, leading to the selection of the Artificial Neural Network model, which showed the most promising results. To maintain up-to-date information, current weather data for each city is retrieved through the Web Scraping process and fed into the model. The model's outcomes are classified into four risk classes, and the dynamic map is updated every four hours.
-									</p>
-								</section>
-							</div>
-						</div>
-					</section>
+    <section class="notice" aria-label="Important note">
+      <div class="wrap">
+        <div class="card">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <p><strong>An indicative estimate, not an official forecast.</strong> For the official Fire Risk Forecast Map, see the <a href="https://civilprotection.gov.gr/" target="_blank" rel="noopener">General Secretariat for Civil Protection</a>. If you see a fire, call <strong>112</strong> or the Fire Service on <strong>199</strong> immediately.</p>
+        </div>
+      </div>
+    </section>
 
-				<!-- Three -->
-					<section id="three" class="wrapper style1 fade-up"><br>
-						<div class="inner">
-							<h2>Contacts</h2>
-							<div class="split style1">
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>
-												<a href="mailto:michael-94@windowslive.com" class="fa fa-envelope" aria-hidden="true"> Email</a>
-											</h3>
-										</li>
-										<li>
-											<h3>
-												<a href="https://www.linkedin.com/in/michael-bolotis/" class="icon brands fa-linkedin" target="_blank"> LinkedIn</a>
-											</h3>
-										</li>
-										<li>
-											<h3>
-												<a href="https://github.com/mbolotis" class="icon brands fa-github" target="_blank"> GitHub</a>
-											</h3>
-										</li>
-									</ul>
-								</section>
-							</div>
-						</div>
-					</section>
+    <section class="section alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From weather forecast to map, every 6 hours</h2>
+          <p>The whole process is automated, with no manual steps.</p>
+        </div>
+        <ol class="steps">
+          <li class="card">
+            <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+            <h3>Weather forecast</h3>
+            <p>For each area, we fetch tomorrow's hourly forecast for 07:00–18:00: temperature, wind speed and dew point.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-brain" aria-hidden="true"></i>
+            <h3>Neural network</h3>
+            <p>A neural network, trained on historical wildfire incidents in Greece and the matching weather data, estimates the risk for every hour.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-temperature-high" aria-hidden="true"></i>
+            <h3>The riskiest hour</h3>
+            <p>Each area keeps its highest-risk hour, which is placed in one of five risk levels.</p>
+          </li>
+          <li class="card">
+            <i class="fas fa-sync-alt" aria-hidden="true"></i>
+            <h3>Automatic updates</h3>
+            <p>GitHub Actions rebuilds the map every 6 hours and publishes it here.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-			</div>
-		<!-- Scripts -->
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/jquery.scrollex.min.js"></script>
-		<script src="assets/js/jquery.scrolly.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+    <section class="section" id="levels" aria-labelledby="levels-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Risk levels</p>
+          <h2 id="levels-title">What the colours mean</h2>
+          <p>The model gives each area a score from 0 to 100%. The score maps to five levels:</p>
+        </div>
+        <div class="scale">
+          <div><span class="bar sw very-low"></span><strong>Very low</strong><span>up to 15%</span></div>
+          <div><span class="bar sw low"></span><strong>Low</strong><span>15–30%</span></div>
+          <div><span class="bar sw medium"></span><strong>Medium</strong><span>30–50%</span></div>
+          <div><span class="bar sw high"></span><strong>High</strong><span>50–60%</span></div>
+          <div><span class="bar sw very-high"></span><strong>Very high</strong><span>above 60%</span></div>
+        </div>
+      </div>
+    </section>
 
-	</body>
+    <section class="section alt" id="about" aria-labelledby="about-title">
+      <div class="wrap two-col">
+        <div class="prose">
+          <p class="kicker">About</p>
+          <h2 id="about-title">An open tool for wildfire risk</h2>
+          <p>Wildfires are one of Greece's most serious and persistent problems. FiRadar shows how public weather data and historical wildfire records can be combined with machine learning to give a quick, visual picture of risk across the country.</p>
+          <p>Several machine-learning models were tested (decision trees, random forest, naive Bayes, SVM), and the neural network gave the best results. The code is open source on <a href="https://github.com/mbolotis/greekfireprediction.github.io" target="_blank" rel="noopener">GitHub</a> under the Apache-2.0 licence.</p>
+          <ul class="stack" aria-label="Technologies">
+            <li>Python</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li>
+            <li>Folium / Leaflet</li><li>WeatherAPI</li><li>GitHub Actions</li><li>GitHub Pages</li>
+          </ul>
+        </div>
+
+        <div class="faq">
+          <p class="kicker">FAQ</p>
+          <details>
+            <summary>How often is the map updated?</summary>
+            <p>Every 6 hours. Each update uses the latest weather forecast for the following day.</p>
+          </details>
+          <details>
+            <summary>Is this an official forecast?</summary>
+            <p>No. FiRadar is an indicative tool. The official Fire Risk Forecast Map is published daily by the General Secretariat for Civil Protection.</p>
+          </details>
+          <details>
+            <summary>What does the model take into account?</summary>
+            <p>Temperature, wind speed and dew point. It does not consider vegetation, dryness from previous days or the season, so read the results as indicative.</p>
+          </details>
+          <details>
+            <summary>Why are some areas missing from the map?</summary>
+            <p>The map covers selected areas. If the weather forecast for an area is unavailable, that area is left out until the next update.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Ideas, feedback or collaboration?</h2>
+          <p>I'd be glad to hear from you.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michael-94@windowslive.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+          <a href="https://www.linkedin.com/in/michael-bolotis/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://github.com/mbolotis" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>FiRadar · Open source, Apache-2.0 licence</span>
+      <span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Weather: <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/firadar.js"></script>
+</body>
 </html>
