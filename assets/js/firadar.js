@@ -111,6 +111,13 @@
       heroDate.textContent = (lang === "el" ? "για τις " : "for ") + full.replace(/ /g, "\u00a0");
     }
 
+    // Hero fact: the forecast weekday and date, e.g. "Τετάρτη 16 Δεκεμβρίου"
+    var fday = document.querySelector("[data-forecast-day]");
+    if (fday && data.forecast_date) {
+      fday.textContent = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" })
+        .format(new Date(data.forecast_date + "T12:00:00Z"));
+    }
+
     if (updated && data.forecast_date && data.generated_at) {
       var day = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" })
         .format(new Date(data.forecast_date + "T12:00:00Z"));
