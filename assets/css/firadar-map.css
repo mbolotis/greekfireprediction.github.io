@@ -74,7 +74,10 @@ body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-s
 .leaflet-control-zoom a { color: var(--ink) !important; }
 
 /* Embedded on the landing page: the page around it already has the title */
-body.embed .title, body.embed .legend { display: none; }
+/* Embedded on the landing page: the title is in the page itself; keep the
+   legend on wide screens, where the map is shown full width */
+body.embed .title { display: none; }
+@media (max-width: 560px) { body.embed .legend { display: none; } }
 
 @media (max-width: 560px) {
   .title { top: 10px; left: 10px; right: 64px; max-width: none; padding: 10px 12px; }

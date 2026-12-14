@@ -91,7 +91,7 @@
     var list = summary.querySelector(".top ol");
     if (list) {
       list.textContent = "";
-      areas.slice(0, 6).forEach(function (a) {
+      areas.slice(0, 3).forEach(function (a) {
         var li = el("li");
         li.appendChild(el("span", "", lang === "el" ? a.name_el : a.name_en));
         li.appendChild(el("span", "chip " + a.level, LABELS[a.level]));

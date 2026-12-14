@@ -56,29 +56,21 @@
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Wildfire risk forecast · Greece</span>
-        <h1><em>Wildfire</em> risk forecast <span data-hero-date>for the next day</span>.</h1>
-        <p class="lede">Every day, FiRadar estimates the wildfire risk level in <span data-total>47</span> areas of Greece, using the weather forecast and a machine learning model trained on historical data.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#map"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> View the map</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Wildfire risk forecast · Greece</span>
+          <h1><em>Wildfire</em> risk forecast <span data-hero-date>for the next day</span>.</h1>
+          <p class="lede">Every day, FiRadar estimates the wildfire risk level in <span data-total>47</span> areas of Greece, using the weather forecast and a machine learning model trained on historical data.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#map"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> View the map</a>
+            <a class="btn btn-ghost" href="#how">How it works</a>
+          </div>
+          <ul class="facts">
+            <li><i class="fas fa-sync-alt" aria-hidden="true"></i> Updated every 6 hours</li>
+            <li><i class="fas fa-clock" aria-hidden="true"></i> <span>Forecast for <span data-forecast-day>tomorrow</span></span></li>
+            <li><i class="fas fa-layer-group" aria-hidden="true"></i> 5 risk levels</li>
+          </ul>
         </div>
-        <ul class="facts">
-          <li><i class="fas fa-sync-alt" aria-hidden="true"></i> Updated every 6 hours</li>
-          <li><i class="fas fa-clock" aria-hidden="true"></i> <span>Forecast for <span data-forecast-day>tomorrow</span></span></li>
-          <li><i class="fas fa-layer-group" aria-hidden="true"></i> 5 risk levels</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="map-section" id="map" aria-labelledby="map-title">
-      <div class="wrap map-grid">
-        <div class="card map-card">
-          <a class="map-open" href="map.html?lang=en" target="_blank" rel="noopener">Full screen <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
-          <iframe src="map.html?lang=en&amp;embed=1" title="Wildfire risk map for tomorrow" loading="lazy"></iframe>
-        </div>
-
         <aside class="card summary" id="risk-summary" aria-labelledby="map-title">
           <div>
             <h2 id="map-title">Tomorrow at a glance</h2>
@@ -98,6 +90,15 @@
           </div>
           <p class="note">Tap an area on the map to see its weather and risk level.</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="map-section" id="map" aria-label="Wildfire risk map">
+      <div class="wrap">
+        <div class="card map-card">
+          <a class="map-open" href="map.html?lang=en" target="_blank" rel="noopener">Full screen <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <iframe src="map.html?lang=en&amp;embed=1" title="Wildfire risk map for tomorrow" loading="lazy"></iframe>
+        </div>
       </div>
     </section>
 
