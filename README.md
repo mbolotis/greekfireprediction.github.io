@@ -1,6 +1,6 @@
-A dynamic map is updated every 4 hours, which presents the risk level of fire incident in Greece.
+A dynamic map is updated every 6 hours, which presents the risk level of fire incident in Greece.
 
-### https://mbolotis.github.io/greekfireprediction.github.io/
+### https://www.firadar.gr
 
 
 # Fire Prediction for Greece
@@ -29,7 +29,7 @@ The model can be used in real-time to provide a risk level of fire incident
 - Folium: To visualize the results on a dynamic map
 - BeautifulSoup and Requests: For the web-scraping process
 - GitHub Pages host the web application 
-- GitHub Actions perform the Continuous integration (CI) by updating the map every 4 hours 
+- GitHub Actions perform the Continuous integration (CI) by updating the map every 6 hours (needs a `WEATHERAPI_KEY` repository secret) 
 
 ### General Details 
 

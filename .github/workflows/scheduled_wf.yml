@@ -4,49 +4,50 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
-    
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-map
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    env:
-      WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
+    timeout-minutes: 30
 
     steps:
-      - uses: actions/checkout@v2
-      
+      - uses: actions/checkout@v4
+
       - name: Set up Python
-
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
-          python-version: 3.11
+          python-version: '3.11'
+          cache: pip
 
-      - name: Setup Env
-        id: try_1
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build map (up to 3 attempts)
+        env:
+          WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
         run: |
-          retries=3
-          until_failure=0
-          while [ $retries -gt 0 ]; do
-            if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-            python exec_map.py
-            if [ $? -eq 0 ]; then
-              until_failure=0
-              break
-            else
-              retries=$((retries - 1))
-              until_failure=$((until_failure + 1))
-              sleep 10 # Add a delay between retries 
-            fi
+          for attempt in 1 2 3; do
+            python exec_map.py && exit 0
+            echo "Attempt $attempt failed"
+            sleep 30
           done
-          if [ $until_failure -gt 0 ]; then
-            echo "Failed after $until_failure attempts."
-            exit 1
-          fi
+          exit 1
 
-      - name: Git_Upload
+      - name: Commit map if changed
         run: |
-          git config --global user.email "michael-94@windowslive.com"
-          git config --global user.name "mbolotis"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add map.html
+          if git diff --cached --quiet; then
+            echo "map.html unchanged"
+            exit 0
+          fi
           git commit -m "Update dynamic map"
           git push origin HEAD
