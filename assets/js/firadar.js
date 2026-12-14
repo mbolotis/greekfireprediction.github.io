@@ -102,6 +102,15 @@
 
     // Forecast date and update time, in Greek time
     var updated = summary.querySelector(".updated");
+    // Hero title: the forecast date, e.g. "για τις 15 Δεκεμβρίου 2026"
+    var heroDate = document.querySelector("[data-hero-date]");
+    if (heroDate && data.forecast_date) {
+      var full = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Athens" })
+        .format(new Date(data.forecast_date + "T12:00:00Z"));
+      // Keep the date on one line (no break between day, month and year)
+      heroDate.textContent = (lang === "el" ? "για τις " : "for ") + full.replace(/ /g, "\u00a0");
+    }
+
     if (updated && data.forecast_date && data.generated_at) {
       var day = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" })
         .format(new Date(data.forecast_date + "T12:00:00Z"));
