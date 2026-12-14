@@ -16,6 +16,9 @@
     en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level" }
   }[lang];
 
+  // Level with the word "risk", e.g. "Μέτριος κίνδυνος" / "Medium risk"
+  function riskLabel(level) { return LABELS[level] + (lang === "el" ? " κίνδυνος" : " risk"); }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -81,7 +84,7 @@
     var pin = document.getElementById("scale-pin");
     if (pin) {
       var top = areas[0];
-      pin.textContent = TEXT.highest + ": " + LABELS[top.level] + " · " + (lang === "el" ? top.name_el : top.name_en);
+      pin.textContent = TEXT.highest + ": " + riskLabel(top.level) + " · " + (lang === "el" ? top.name_el : top.name_en);
       pin.style.left = (90 - ORDER.indexOf(top.level) * 20) + "%";
       if (top.level === "very-low") pin.style.transform = "translateX(-14px)";
       else if (top.level === "very-high") pin.style.transform = "translateX(calc(-100% + 14px))";
@@ -91,10 +94,10 @@
     var list = summary.querySelector(".top ol");
     if (list) {
       list.textContent = "";
-      areas.slice(0, 3).forEach(function (a) {
+      areas.slice(0, 5).forEach(function (a) {
         var li = el("li");
         li.appendChild(el("span", "", lang === "el" ? a.name_el : a.name_en));
-        li.appendChild(el("span", "chip " + a.level, LABELS[a.level]));
+        li.appendChild(el("span", "chip " + a.level, riskLabel(a.level)));
         list.appendChild(li);
       });
       summary.querySelector(".top").hidden = false;

@@ -23,6 +23,7 @@
       level: "Επίπεδο κινδύνου",
       error: "Δεν ήταν δυνατή η φόρτωση των δεδομένων του χάρτη. Δοκιμάστε ξανά σε λίγο.",
       region: "Χάρτης κινδύνου πυρκαγιάς",
+      risk: " κίνδυνος",
       levels: { "very-low": "Πολύ χαμηλός", "low": "Χαμηλός", "medium": "Μέτριος", "high": "Υψηλός", "very-high": "Πολύ υψηλός" },
       locale: "el-GR"
     },
@@ -39,6 +40,7 @@
       level: "Risk level",
       error: "The map data could not be loaded. Please try again shortly.",
       region: "Wildfire risk map",
+      risk: " risk",
       levels: { "very-low": "Very low", "low": "Low", "medium": "Medium", "high": "High", "very-high": "Very high" },
       locale: "en-GB"
     }
@@ -109,7 +111,7 @@
     for (var i = 1; i <= 5; i++) steps += '<span class="' + (i <= rank ? "on" : "") + '"></span>';
     return '<div class="pop ' + a.level + '">' +
       "<h3>" + esc(name) + "</h3>" +
-      '<span class="chip">' + esc(T.levels[a.level]) + "</span>" +
+      '<span class="chip">' + esc(T.levels[a.level] + T.risk) + "</span>" +
       "<dl>" +
       "<dt>" + T.hour + "</dt><dd>" + esc(a.hour) + "</dd>" +
       "<dt>" + T.temp + "</dt><dd>" + num(a.temp_c, 1) + " °C</dd>" +
@@ -148,7 +150,7 @@
         fillOpacity: 0.95,
         className: "fr-marker"
       }).addTo(map);
-      marker.bindTooltip(esc(name) + '<span class="lvl">' + esc(T.levels[a.level]) + "</span>",
+      marker.bindTooltip(esc(name) + '<span class="lvl">' + esc(T.levels[a.level] + T.risk) + "</span>",
         { className: "fr-tip", direction: "top", offset: [0, -r], opacity: 1 });
       marker.bindPopup(popupHtml(a), {
         closeButton: true,
