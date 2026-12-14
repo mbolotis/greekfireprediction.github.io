@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FiRadar · Πρόβλεψη κινδύνου πυρκαγιάς για την Ελλάδα</title>
-  <meta name="description" content="Το FiRadar εκτιμά τον κίνδυνο πυρκαγιάς της επόμενης ημέρας σε περιοχές της Ελλάδας, συνδυάζοντας την πρόγνωση καιρού με ένα νευρωνικό δίκτυο. Ενημέρωση κάθε 6 ώρες." />
+  <meta name="description" content="Το FiRadar εκτιμά τον κίνδυνο πυρκαγιάς της επόμενης ημέρας σε περιοχές της Ελλάδας, συνδυάζοντας την πρόγνωση καιρού με μηχανική μάθηση. Ενημέρωση κάθε 6 ώρες." />
   <meta property="og:title" content="FiRadar · Πρόβλεψη κινδύνου πυρκαγιάς για την Ελλάδα" />
   <meta property="og:description" content="Ο κίνδυνος πυρκαγιάς για αύριο, περιοχή προς περιοχή. Ενημέρωση κάθε 6 ώρες." />
   <meta property="og:url" content="https://www.firadar.gr/" />
@@ -132,13 +132,13 @@
             <span class="node" aria-hidden="true"><i class="fas fa-cloud-sun"></i></span>
             <h3>Πρόγνωση καιρού</h3>
             <p>Για κάθε περιοχή λαμβάνεται η ωριαία πρόγνωση της επόμενης ημέρας.</p>
-            <span class="tag">Θερμοκρασία · άνεμος · σημείο δρόσου</span>
+            <span class="tag">Θερμοκρασία · άνεμος · υγρασία</span>
           </li>
           <li>
             <span class="node" aria-hidden="true"><i class="fas fa-brain"></i></span>
             <h3>Εκτίμηση κινδύνου</h3>
-            <p>Ένα νευρωνικό δίκτυο εκτιμά τον κίνδυνο για καθεμία από τις 12 ώρες.</p>
-            <span class="tag">Νευρωνικό δίκτυο · Keras</span>
+            <p>Ένα μοντέλο μηχανικής μάθησης εκτιμά τον κίνδυνο για κάθε ώρα της ημέρας.</p>
+            <span class="tag">Μηχανική μάθηση</span>
           </li>
           <li>
             <span class="node" aria-hidden="true"><i class="fas fa-temperature-high"></i></span>
@@ -150,7 +150,7 @@
             <span class="node" aria-hidden="true"><i class="fas fa-map-marked-alt"></i></span>
             <h3>Δημοσίευση</h3>
             <p>Τα αποτελέσματα ελέγχονται και δημοσιεύονται αυτόματα στον χάρτη αυτής της σελίδας.</p>
-            <span class="tag">GitHub Actions · κάθε 6 ώρες</span>
+            <span class="tag">Αυτόματα · κάθε 6 ώρες</span>
           </li>
         </ol>
       </div>
@@ -193,14 +193,11 @@
         </div>
         <div class="spec-grid">
           <dl class="spec">
-            <div><dt>Είσοδοι μοντέλου</dt><dd>Θερμοκρασία, ταχύτητα ανέμου, σημείο δρόσου</dd></div>
-            <div><dt>Πρόγνωση καιρού</dt><dd>WeatherAPI, ωριαία, 07:00–18:00 της επόμενης ημέρας</dd></div>
-            <div><dt>Μοντέλο</dt><dd>Νευρωνικό δίκτυο (TensorFlow / Keras) με τρία κρυφά επίπεδα (16 · 16 · 8)</dd></div>
-            <div><dt>Δεδομένα εκπαίδευσης</dt><dd>Ιστορικά περιστατικά δασικών πυρκαγιών στην Ελλάδα με τα αντίστοιχα καιρικά δεδομένα</dd></div>
-            <div><dt>Σύγκριση μοντέλων</dt><dd>Δέντρο απόφασης, random forest, naive Bayes και SVM· επιλέχθηκε το νευρωνικό δίκτυο</dd></div>
-            <div><dt>Περιοχές</dt><dd><span data-total>47</span> περιοχές, με έλεγχο ότι κάθε πρόγνωση αντιστοιχεί στη σωστή τοποθεσία</dd></div>
-            <div><dt>Ενημέρωση</dt><dd>Αυτόματη με GitHub Actions, προγραμματισμένη κάθε 6 ώρες</dd></div>
-            <div><dt>Κώδικας</dt><dd>Ανοιχτός, με άδεια Apache-2.0</dd></div>
+            <div><dt>Τι λαμβάνει υπόψη</dt><dd>Θερμοκρασία, ταχύτητα ανέμου και υγρασία του αέρα</dd></div>
+            <div><dt>Πρόγνωση καιρού</dt><dd>Ωριαία πρόγνωση για την επόμενη ημέρα, 07:00–18:00</dd></div>
+            <div><dt>Μοντέλο</dt><dd>Μηχανική μάθηση, εκπαιδευμένη σε ιστορικά περιστατικά δασικών πυρκαγιών στην Ελλάδα</dd></div>
+            <div><dt>Περιοχές</dt><dd><span data-total>47</span> περιοχές σε όλη τη χώρα</dd></div>
+            <div><dt>Ενημέρωση</dt><dd>Αυτόματη, κάθε 6 ώρες</dd></div>
           </dl>
           <aside class="limits">
             <h3><i class="fas fa-info-circle" aria-hidden="true"></i> Τι πρέπει να γνωρίζετε</h3>
@@ -238,7 +235,7 @@
           </details>
           <details>
             <summary>Τι λαμβάνει υπόψη το μοντέλο;</summary>
-            <p>Θερμοκρασία, ταχύτητα ανέμου και σημείο δρόσου. Δεν λαμβάνει υπόψη τη βλάστηση, την ξηρασία των προηγούμενων ημερών ή την εποχή, γι' αυτό τα αποτελέσματα πρέπει να διαβάζονται ως ενδεικτικά.</p>
+            <p>Θερμοκρασία, ταχύτητα ανέμου και υγρασία του αέρα. Δεν λαμβάνει υπόψη τη βλάστηση, την ξηρασία των προηγούμενων ημερών ή την εποχή, γι' αυτό τα αποτελέσματα πρέπει να διαβάζονται ως ενδεικτικά.</p>
           </details>
           <details>
             <summary>Γιατί κάποιες περιοχές λείπουν από τον χάρτη;</summary>
@@ -295,7 +292,7 @@
     </div>
     <div class="foot-bottom">
       <div class="wrap">
-        <span>© 2021–<span data-year>2026</span> FiRadar · Ανοιχτός κώδικας, άδεια Apache-2.0</span>
+        <span>© 2021–<span data-year>2026</span> FiRadar · Ανοιχτός κώδικας</span>
         <span>Δεδομένα χάρτη © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Καιρός: <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI</a></span>
       </div>
     </div>
