@@ -42,6 +42,10 @@
     return n;
   }
 
+  // Current year in the footer
+  var year = document.querySelector("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
+
   // Header border once the page scrolls
   var header = document.querySelector(".site-header");
   if (header) {
