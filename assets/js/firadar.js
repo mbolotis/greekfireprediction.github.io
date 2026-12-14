@@ -12,8 +12,8 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { forecast: "Πρόγνωση για", updated: "ενημέρωση", highest: "Υψηλότερο επίπεδο αύριο" },
-    en: { forecast: "Forecast for", updated: "updated", highest: "Tomorrow's highest level" }
+    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο" },
+    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level" }
   }[lang];
 
   function el(tag, cls, text) {
@@ -123,8 +123,14 @@
         .format(new Date(data.forecast_date + "T12:00:00Z"));
       var at = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Athens" })
         .format(new Date(data.generated_at));
-      updated.textContent = TEXT.forecast + " " + day + " · " + TEXT.updated + " " + at;
+      updated.textContent = TEXT.forecast + " " + day;
       updated.hidden = false;
+      // Last update time at the bottom of the card
+      var stamp = summary.querySelector(".stamp");
+      if (stamp) {
+        stamp.querySelector("span").textContent = TEXT.updated + " " + at;
+        stamp.hidden = false;
+      }
     }
   }
 })();
