@@ -74,14 +74,14 @@
     <section class="map-section" id="map" aria-labelledby="map-title">
       <div class="wrap map-grid">
         <div class="card map-card">
-          <a class="map-open" href="map.html" target="_blank" rel="noopener">Full screen <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
-          <iframe src="map.html" title="Wildfire risk map for tomorrow" loading="lazy"></iframe>
+          <a class="map-open" href="map.html?lang=en" target="_blank" rel="noopener">Full screen <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <iframe src="map.html?lang=en&amp;embed=1" title="Wildfire risk map for tomorrow" loading="lazy"></iframe>
         </div>
 
         <aside class="card summary" id="risk-summary" aria-labelledby="map-title">
           <div>
             <h2 id="map-title">Tomorrow at a glance</h2>
-            <p class="updated" hidden>Last updated: <time></time></p>
+            <p class="updated" hidden></p>
           </div>
           <div class="dist" hidden aria-hidden="true"></div>
           <ul class="levels">
@@ -95,7 +95,7 @@
             <h3>Highest risk</h3>
             <ol></ol>
           </div>
-          <p class="note">Hover over or tap an area on the map to see its risk level.</p>
+          <p class="note">Tap an area on the map to see its weather and risk score.</p>
         </aside>
       </div>
     </section>

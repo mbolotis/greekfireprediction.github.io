@@ -12,13 +12,12 @@
   --ember-soft: #fde7d6;
   --night: #1c1714;
 
-  /* Risk colours, matching the markers folium draws on map.html
-     (darkgreen / orange / darkred at the marker opacities, over white). */
-  --r-very-low: #b3d1b3;
-  --r-low: #66a266;
-  --r-medium: #ffc966;
-  --r-high: #b96666;
-  --r-very-high: #a23333;
+  /* Risk colours (same as assets/css/firadar-map.css) */
+  --r-very-low: #3f9d5a;
+  --r-low: #a3c94a;
+  --r-medium: #f2b632;
+  --r-high: #e8692c;
+  --r-very-high: #c0262d;
 
   --radius: 14px;
   --shadow: 0 1px 2px rgba(31, 26, 22, .06), 0 8px 24px rgba(31, 26, 22, .06);
@@ -110,7 +109,7 @@ a:hover { color: var(--ember); }
 .map-card { overflow: hidden; position: relative; min-height: 560px; }
 .map-card iframe { width: 100%; height: 100%; min-height: 560px; border: 0; }
 .map-open {
-  position: absolute; top: 12px; right: 12px; z-index: 2; font-size: 14px; font-weight: 600;
+  position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 14px; font-weight: 600;
   background: rgba(255, 255, 255, .95); color: var(--ink); border: 1px solid var(--line);
   padding: 7px 12px; border-radius: 8px; text-decoration: none; box-shadow: var(--shadow);
 }
@@ -135,9 +134,9 @@ a:hover { color: var(--ember); }
 .top li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .top li:last-child { border-bottom: 0; }
 .chip { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; color: var(--ink); }
-.chip.very-low { background: #e3efe3; } .chip.low { background: #cfe3cf; }
-.chip.medium { background: #ffe7bf; } .chip.high { background: #f0d1d1; color: #6b0f0f; }
-.chip.very-high { background: #a23333; color: #fff; }
+.chip.very-low { background: #dcefe2; } .chip.low { background: #edf5d6; }
+.chip.medium { background: #fdf0cf; } .chip.high { background: #fbe0d0; color: #7a2e0b; }
+.chip.very-high { background: #c0262d; color: #fff; }
 .summary .note { font-size: 13px; color: var(--muted); margin: auto 0 0; }
 
 /* ---------- Notice ---------- */

@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build map (up to 3 attempts)
+      - name: Build risk data (up to 3 attempts)
         env:
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
         run: |
@@ -40,14 +40,14 @@ jobs:
           done
           exit 1
 
-      - name: Commit map if changed
+      - name: Commit risk data if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add map.html
+          git add risk.json
           if git diff --cached --quiet; then
-            echo "map.html unchanged"
+            echo "risk.json unchanged"
             exit 0
           fi
-          git commit -m "Update dynamic map"
+          git commit -m "Update risk data"
           git push origin HEAD

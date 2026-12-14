@@ -1,0 +1,92 @@
+/* FiRadar map page (map.html). Risk colours match firadar.css. */
+:root {
+  --ink: #1f1a16;
+  --ink-2: #4a423b;
+  --muted: #6f655c;
+  --line: #e6ddd1;
+  --ember: #c2410c;
+  --r-very-low: #3f9d5a;
+  --r-low: #a3c94a;
+  --r-medium: #f2b632;
+  --r-high: #e8692c;
+  --r-very-high: #c0262d;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #e9eef2; }
+#map { position: absolute; inset: 0; background: #d6dadd; }
+
+/* Floating panels */
+.panel {
+  position: absolute; z-index: 500;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(31, 26, 22, .08);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(31, 26, 22, .08), 0 8px 24px rgba(31, 26, 22, .10);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.panel[hidden] { display: none; }
+
+.title { top: 14px; left: 14px; padding: 14px 16px; max-width: 290px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(150deg, #f59e0b, var(--ember) 55%, #9a3412); }
+.title h1 { margin: 10px 0 2px; font-size: 19px; line-height: 1.2; letter-spacing: -.015em; }
+.title .date { margin: 0; font-size: 15px; font-weight: 600; color: var(--ember); }
+.title .meta { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+.legend { left: 14px; bottom: 26px; padding: 12px 14px; min-width: 190px; }
+.legend h2 { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.legend li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 9px; font-size: 13px; color: var(--ink-2); }
+.legend .n { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.5em; text-align: right; }
+.dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, .12); }
+.legend li.zero { opacity: .45; }
+
+.message { top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 18px 22px; max-width: 320px; text-align: center; font-size: 15px; color: var(--ink-2); }
+
+/* Level colours */
+.very-low { --c: var(--r-very-low); } .low { --c: var(--r-low); } .medium { --c: var(--r-medium); }
+.high { --c: var(--r-high); } .very-high { --c: var(--r-very-high); }
+.dot { background: var(--c); }
+
+/* Leaflet tooltip and popup */
+.leaflet-container { font: inherit; }
+.leaflet-tooltip.fr-tip {
+  font: 600 13px/1.3 "Commissioner", system-ui, sans-serif; color: var(--ink);
+  border: 0; border-radius: 8px; padding: 6px 10px;
+  box-shadow: 0 4px 14px rgba(31, 26, 22, .18);
+}
+.fr-tip .lvl { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 8px 28px rgba(31, 26, 22, .2); }
+.leaflet-popup-content { margin: 14px 16px; min-width: 210px; font-size: 13px; line-height: 1.45; }
+.pop h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; padding: 3px 9px 3px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 18%, #fff); color: var(--ink); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.pop dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 12px 0 0; }
+.pop dt { color: var(--muted); }
+.pop dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.pop .score { margin-top: 10px; }
+.bar { height: 6px; border-radius: 999px; background: #eee6dc; overflow: hidden; margin-top: 4px; }
+.bar span { display: block; height: 100%; border-radius: 999px; background: var(--c); }
+.leaflet-control-attribution { font-size: 10px; }
+.leaflet-control-zoom a { color: var(--ink) !important; }
+
+/* Embedded on the landing page: the page around it already has the title */
+body.embed .title, body.embed .legend { display: none; }
+
+@media (max-width: 560px) {
+  .title { top: 10px; left: 10px; right: 64px; max-width: none; padding: 10px 12px; }
+  .title h1 { font-size: 16px; margin-top: 6px; }
+  .title .date { font-size: 14px; }
+  .legend { left: 10px; bottom: 22px; padding: 9px 11px; min-width: 0; }
+  .legend h2 { display: none; }
+  .legend li { font-size: 12px; gap: 7px; }
+}
+
+/* Quiet, light basemap so the risk colours stand out */
+/* Filter each tile, not the layer: a layer-wide filter shows seams at fractional zoom */
+.fr-tiles .leaflet-tile { filter: grayscale(.85) contrast(.88) brightness(1.06); }
+/* Hide hairline seams between tiles at fractional zoom levels (Chromium) */
+img.leaflet-tile { outline: 1px solid transparent; }
