@@ -1,25 +1,84 @@
 name: Update Map
 
+# Each update starts the next run, which waits 6 hours in the "map-timer"
+# environment (Settings > Environments, wait timer 360 minutes) and then updates.
+# The schedule is only a backup: it updates if the data is over 7 hours old.
+# A manual run updates at once and restarts the 6 hours.
+
 on:
   schedule:
     # Minute 23: GitHub delays or drops scheduled runs most at the top of the hour
     - cron: '23 */6 * * *'
   workflow_dispatch:
+    inputs:
+      chained:
+        description: 'Wait 6 hours first (used by the automatic runs; leave off)'
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
-
-concurrency:
-  group: update-map
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  build:
+  # Backup schedule only: is the data old enough to need an update?
+  check:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.age.outputs.stale }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: age
+        run: |
+          generated=$(date -d "$(jq -r .generated_at risk.json)" +%s || echo 0)
+          age=$(( ($(date +%s) - generated) / 60 ))
+          echo "Data is $age minutes old"
+          if [ "$age" -ge 420 ]; then echo "stale=true"; else echo "stale=false"; fi >> "$GITHUB_OUTPUT"
+
+  # Automatic runs only: the environment's timer holds this job for 6 hours
+  wait:
+    if: github.event_name == 'workflow_dispatch' && inputs.chained
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: map-timer
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Without the timer the runs would start each other non-stop, so end the chain
+      - name: Stop if the wait timer is missing
+        run: |
+          created=$(gh run view "$GITHUB_RUN_ID" --json createdAt --jq .createdAt)
+          waited=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 ))
+          echo "Waited $waited minutes"
+          if [ "$waited" -lt 300 ]; then
+            echo "::error::Set the map-timer environment's wait timer to 360 minutes"
+            exit 1
+          fi
+
+  build:
+    needs: [check, wait]
+    if: >-
+      !cancelled() && needs.wait.result != 'failure' &&
+      (github.event_name != 'schedule' || needs.check.outputs.stale == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: update-map
+      cancel-in-progress: false
+
+    steps:
+      # ref: main, because a run that waited 6 hours would otherwise use old files
+      - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,3 +111,23 @@ jobs:
           fi
           git commit -m "Update risk data"
           git push origin HEAD
+
+  # Start the next run, also after a failed update so the chain goes on
+  next:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Cancel runs that are already waiting, so there is only one chain
+        run: |
+          for id in $(gh run list --workflow scheduled_wf.yml --status waiting --json databaseId --jq '.[].databaseId'); do
+            gh run cancel "$id" || true
+          done
+      - name: Start the next run
+        run: gh workflow run scheduled_wf.yml --ref main -f chained=true
