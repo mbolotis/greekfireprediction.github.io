@@ -12,9 +12,9 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο",
+    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
       offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου). Το μοντέλο δεν λαμβάνει υπόψη την εποχή, γι' αυτό τα επίπεδα αυτή την περίοδο μπορεί να υπερεκτιμούν τον κίνδυνο." },
-    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level",
+    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
       offseason: "Outside the fire season (1 May – 31 October). The model does not account for the season, so levels at this time of year may overstate the risk." }
   }[lang];
 
@@ -86,7 +86,15 @@
     var pin = document.getElementById("scale-pin");
     if (pin) {
       var top = areas[0];
-      pin.textContent = TEXT.highest + ": " + riskLabel(top.level) + " · " + (lang === "el" ? top.name_el : top.name_en);
+      // Phones get a shorter lead-in so the label fits on one line
+      pin.textContent = "";
+      [["pin-long", TEXT.highest], ["pin-short", TEXT.highestShort]].forEach(function (t) {
+        var lead = document.createElement("span");
+        lead.className = t[0];
+        lead.textContent = t[1];
+        pin.appendChild(lead);
+      });
+      pin.appendChild(document.createTextNode(": " + riskLabel(top.level) + " · " + (lang === "el" ? top.name_el : top.name_en)));
       pin.hidden = false;
       // Centre the label on its level, but keep it inside the scale on any
       // screen; only the arrow follows the exact position
