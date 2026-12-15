@@ -2,7 +2,8 @@ name: Update Map
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    # Minute 23: GitHub delays or drops scheduled runs most at the top of the hour
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 permissions:
