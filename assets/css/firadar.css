@@ -105,10 +105,7 @@ a:hover { color: var(--ember); }
 .map-open:hover { color: var(--ember-2); }
 
 .summary { padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; }
-.summary h2 { font-size: 20px; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
-.past-note { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--ember-2); }
-.past-note[hidden] { display: none; }
-.offseason { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8f1; border: 1px solid #f3d9c2; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.offseason { display: flex; gap: 10px; align-items: flex-start; margin: auto 0 0; padding: 10px 12px; border-radius: 10px; background: #fff8f1; border: 1px solid #f3d9c2; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 .offseason[hidden] { display: none; }
 .offseason i { color: var(--ember); margin-top: 3px; }
 .dist { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--paper-2); }
@@ -122,8 +119,8 @@ a:hover { color: var(--ember); }
 .sw.very-low { background: var(--r-very-low); } .sw.low { background: var(--r-low); }
 .sw.medium { background: var(--r-medium); } .sw.high { background: var(--r-high); }
 .sw.very-high { background: var(--r-very-high); }
-.top h3, .totals h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
-.totals h3 { margin: 0; }
+.summary h2 { font-size: 13px; line-height: 1.6; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.summary .totals h2 { margin: 0; }
 .hero .levels { grid-template-columns: 1fr 1fr; column-gap: 22px; row-gap: 8px; }
 .hero .levels li { white-space: nowrap; }
 .hero .summary { gap: 14px; padding: 20px 22px; }
@@ -138,6 +135,8 @@ a:hover { color: var(--ember); }
 .chip.very-high { background: #c0262d; color: #fff; }
 .summary .stamp { display: flex; align-items: center; gap: 8px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .summary .stamp[hidden] { display: none; }
+.summary .offseason:not([hidden]) + .stamp { margin-top: 0; padding-top: 0; border-top: 0; }
+.summary .stamp.past { color: var(--ember-2); font-weight: 600; }
 .summary .stamp i { color: var(--ember); font-size: 12px; }
 
 /* ---------- Notice ---------- */
@@ -304,7 +303,7 @@ a:hover { color: var(--ember); }
 }
 @media (min-width: 600px) and (max-width: 980px) {
   .hero .summary { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
-  .hero .summary > div:first-child, .hero .summary .offseason, .hero .summary .stamp { grid-column: 1 / -1; }
+  .hero .summary .offseason, .hero .summary .stamp { grid-column: 1 / -1; }
   .hero .summary .totals { border-top: 0; padding-top: 0; }
 }
 @media (max-width: 760px) {

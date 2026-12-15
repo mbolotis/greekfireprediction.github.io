@@ -12,9 +12,9 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
+    el: { past: "Παλαιότερη πρόβλεψη", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
       offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου) ο κίνδυνος ίσως να υπερεκτιμάται." },
-    en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
+    en: { past: "Past forecast", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
       offseason: "Outside the fire season (1 May – 31 October), the risk may be overestimated." }
   }[lang];
 
@@ -144,8 +144,6 @@
       off.querySelector("span").textContent = TEXT.offseason;
       off.hidden = month >= 5 && month <= 10;
     }
-    var pastNote = summary.querySelector(".past-note");
-    if (pastNote) pastNote.hidden = !past;
 
     // Hero title: the forecast date, e.g. "για τις 15 Δεκεμβρίου 2026"
     var heroDate = document.querySelector("[data-hero-date]");
@@ -156,20 +154,14 @@
       heroDate.textContent = (lang === "el" ? "για τις " : "for ") + full.replace(/ /g, "\u00a0");
     }
 
-    // Card title: the forecast date. Update time goes at the bottom. Both in Greek time
-    var title = summary.querySelector("h2");
-    if (title && data.forecast_date && data.generated_at) {
-      var day = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" })
-        .format(new Date(data.forecast_date + "T12:00:00Z"));
+    // Last update at the bottom of the card, in Greek time
+    var stamp = summary.querySelector(".stamp");
+    if (stamp && data.generated_at) {
       var at = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Athens" })
         .format(new Date(data.generated_at));
-      title.textContent = TEXT.forecast + " " + day.replace(/(\d+) /, "$1\u00a0");
-      // Last update time at the bottom of the card
-      var stamp = summary.querySelector(".stamp");
-      if (stamp) {
-        stamp.querySelector("span").textContent = TEXT.updated + " " + at;
-        stamp.hidden = false;
-      }
+      stamp.querySelector("span").textContent = (past ? TEXT.past + " · " : "") + TEXT.updated + " " + at;
+      stamp.classList.toggle("past", !!past);
+      stamp.hidden = false;
     }
   }
 })();
