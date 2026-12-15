@@ -69,8 +69,6 @@
     dragging: !(embed && L.Browser.mobile),
     tap: !L.Browser.mobile || !embed,
     maxBounds: GREECE.pad(0.6),
-    minZoom: 5,
-    maxZoom: 11,
     attributionControl: true
   });
   L.control.zoom({ position: "topright" }).addTo(map);
@@ -81,7 +79,8 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(map);
 
-  // Fit Greece in the space the floating panels leave free
+  // Fit Greece in the space the floating panels leave free, then let the
+  // visitor zoom one step in and one step out from there
   function fit() {
     var title = document.getElementById("title");
     var legend = document.getElementById("legend");
@@ -93,7 +92,12 @@
       else topLeft[0] = title.offsetWidth + 24;
     }
     if (!legend.hidden && narrow) bottomRight[1] = legend.offsetHeight + 26;
+    map.options.minZoom = 0;   // lift the old limits, or they would restrict the new fit
+    map.options.maxZoom = 19;
     map.fitBounds(GREECE, { paddingTopLeft: topLeft, paddingBottomRight: bottomRight, animate: false });
+    var start = map.getZoom();
+    map.setMinZoom(start - 1);
+    map.setMaxZoom(start + 1);
   }
   fit();
   var resizeTimer;
