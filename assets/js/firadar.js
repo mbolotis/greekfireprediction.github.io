@@ -13,9 +13,9 @@
   }[lang];
   var TEXT = {
     el: { forecast: "Πρόγνωση για", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
-      offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου). Το μοντέλο δεν λαμβάνει υπόψη την εποχή, γι' αυτό τα επίπεδα αυτή την περίοδο μπορεί να υπερεκτιμούν τον κίνδυνο." },
+      offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου) ο κίνδυνος ίσως να υπερεκτιμάται." },
     en: { forecast: "Forecast for", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
-      offseason: "Outside the fire season (1 May – 31 October). The model does not account for the season, so levels at this time of year may overstate the risk." }
+      offseason: "Outside the fire season (1 May – 31 October), the risk may be overestimated." }
   }[lang];
 
   // Level with the word "risk", e.g. "Μέτριος κίνδυνος" / "Medium risk"
@@ -123,8 +123,6 @@
       summary.querySelector(".top").hidden = false;
     }
 
-    // Forecast date and update time, in Greek time
-    var updated = summary.querySelector(".updated");
     // Outside the fire season (1 May – 31 October) the model, which has no
     // notion of season, tends to overstate risk: say so.
     var off = summary.querySelector(".offseason");
@@ -145,13 +143,14 @@
       heroDate.textContent = (lang === "el" ? "για τις " : "for ") + full.replace(/ /g, "\u00a0");
     }
 
-    if (updated && data.forecast_date && data.generated_at) {
+    // Card title: the forecast date. Update time goes at the bottom. Both in Greek time
+    var title = summary.querySelector("h2");
+    if (title && data.forecast_date && data.generated_at) {
       var day = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Athens" })
         .format(new Date(data.forecast_date + "T12:00:00Z"));
       var at = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Athens" })
         .format(new Date(data.generated_at));
-      updated.textContent = TEXT.forecast + " " + day;
-      updated.hidden = false;
+      title.textContent = TEXT.forecast + " " + day.replace(/(\d+) /, "$1\u00a0");
       // Last update time at the bottom of the card
       var stamp = summary.querySelector(".stamp");
       if (stamp) {
