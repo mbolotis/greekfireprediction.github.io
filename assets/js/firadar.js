@@ -87,10 +87,20 @@
     if (pin) {
       var top = areas[0];
       pin.textContent = TEXT.highest + ": " + riskLabel(top.level) + " · " + (lang === "el" ? top.name_el : top.name_en);
-      pin.style.left = (90 - ORDER.indexOf(top.level) * 20) + "%";
-      if (top.level === "very-low") pin.style.transform = "translateX(-14px)";
-      else if (top.level === "very-high") pin.style.transform = "translateX(calc(-100% + 14px))";
       pin.hidden = false;
+      // Centre the label on its level, but keep it inside the scale on any
+      // screen; only the arrow follows the exact position
+      var placePin = function () {
+        var width = pin.parentElement.clientWidth;
+        var centre = width * (90 - ORDER.indexOf(top.level) * 20) / 100;
+        var left = Math.max(0, Math.min(centre - pin.offsetWidth / 2, width - pin.offsetWidth));
+        pin.style.left = left + "px";
+        pin.style.setProperty("--arrow", (centre - left) + "px");
+      };
+      placePin();
+      if (window.ResizeObserver) new ResizeObserver(placePin).observe(pin.parentElement);
+      else window.addEventListener("resize", placePin);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePin);
     }
 
     var list = summary.querySelector(".top ol");

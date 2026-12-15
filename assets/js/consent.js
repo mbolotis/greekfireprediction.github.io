@@ -11,13 +11,13 @@
   var TEXT = {
     el: {
       label: "Συγκατάθεση για cookies",
-      text: "Με τη συγκατάθεσή σας χρησιμοποιούμε το Google Analytics (Google) για ανώνυμα στατιστικά επισκεψιμότητας, το οποίο αποθηκεύει cookies στη συσκευή σας. Μπορείτε να αλλάξετε την επιλογή σας οποτεδήποτε από τον σύνδεσμο «Ρυθμίσεις cookies» στο κάτω μέρος της σελίδας.",
+      text: "Χρησιμοποιούμε cookies του Google Analytics για στατιστικά επισκεψιμότητας, μόνο αν συμφωνείτε. Αλλαγή από τις «Ρυθμίσεις cookies» στο υποσέλιδο.",
       accept: "Αποδοχή",
       reject: "Απόρριψη"
     },
     en: {
       label: "Cookie consent",
-      text: "With your consent we use Google Analytics (Google) for anonymous visit statistics, which stores cookies on your device. You can change your choice at any time from the “Cookie settings” link at the bottom of the page.",
+      text: "We use Google Analytics cookies for visit statistics, only if you agree. Change your choice under “Cookie settings” at the bottom of the page.",
       accept: "Accept",
       reject: "Reject"
     }
