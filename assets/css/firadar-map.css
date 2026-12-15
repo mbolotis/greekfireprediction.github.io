@@ -78,7 +78,7 @@ body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-s
 /* Embedded on the landing page: the title is in the page itself; keep the
    legend on wide screens, where the map is shown full width */
 body.embed .title { display: none; }
-@media (max-width: 560px) { body.embed .legend { display: none; } }
+body.embed .legend { display: none; } /* the summary card next to it has the same key */
 
 @media (max-width: 560px) {
   .title { top: 10px; left: 10px; right: 64px; max-width: none; padding: 10px 12px; }

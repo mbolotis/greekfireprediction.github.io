@@ -137,20 +137,14 @@
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><i class="fas fa-satellite-dish" aria-hidden="true"></i> Πρόβλεψη κινδύνου πυρκαγιάς · Ελλάδα</span>
-          <h1>Πρόβλεψη κινδύνου <em>πυρκαγιάς</em> <span data-hero-date>για την επόμενη ημέρα</span>.</h1>
-          <p class="lede">Το FiRadar εκτιμά κάθε μέρα το επίπεδο κινδύνου πυρκαγιάς σε <span data-total>47</span> περιοχές της Ελλάδας, με βάση την πρόγνωση καιρού και ένα μοντέλο μηχανικής μάθησης εκπαιδευμένο σε ιστορικά δεδομένα.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#map"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Δείτε τον χάρτη</a>
-            <a class="btn btn-ghost" href="#how">Πώς λειτουργεί</a>
-          </div>
-          <ul class="facts">
-            <li><i class="fas fa-sync-alt" aria-hidden="true"></i> Ενημέρωση κάθε 6 ώρες</li>
-            <li><i class="fas fa-clock" aria-hidden="true"></i> <span>Πρόγνωση για <span data-forecast-day>αύριο</span></span></li>
-            <li><i class="fas fa-layer-group" aria-hidden="true"></i> 5 επίπεδα κινδύνου</li>
-          </ul>
+      <div class="wrap">
+        <h1>Πρόβλεψη κινδύνου <em>πυρκαγιάς</em> <span data-hero-date>για την επόμενη ημέρα</span>.</h1>
+        <p class="lede">Εκτίμηση για <span data-total>47</span> περιοχές της Ελλάδας, με βάση την πρόγνωση καιρού και μηχανική μάθηση. Πατήστε μια περιοχή στον χάρτη για λεπτομέρειες.</p>
+      </div>
+      <div class="wrap hero-grid" id="map">
+        <div class="card map-card" role="region" aria-label="Χάρτης κινδύνου πυρκαγιάς">
+          <a class="map-open" href="map.html" target="_blank" rel="noopener">Πλήρης οθόνη <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+          <iframe src="map.html?embed=1" title="Χάρτης κινδύνου πυρκαγιάς για αύριο"></iframe>
         </div>
         <aside class="card summary" id="risk-summary" aria-labelledby="map-title">
           <div>
@@ -173,18 +167,8 @@
               <li><span class="sw very-low"></span><span>Πολύ χαμηλός</span><span class="n" data-count="very-low">–</span></li>
             </ul>
           </div>
-          <p class="note">Πατήστε μια περιοχή στον χάρτη για να δείτε τον καιρό και το επίπεδο κινδύνου της.</p>
           <p class="stamp" hidden><i class="fas fa-sync-alt" aria-hidden="true"></i> <span></span></p>
         </aside>
-      </div>
-    </section>
-
-    <section class="map-section" id="map" aria-label="Χάρτης κινδύνου πυρκαγιάς">
-      <div class="wrap">
-        <div class="card map-card">
-          <a class="map-open" href="map.html" target="_blank" rel="noopener">Πλήρης οθόνη <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
-          <iframe src="map.html?embed=1" title="Χάρτης κινδύνου πυρκαγιάς για αύριο" loading="lazy"></iframe>
-        </div>
       </div>
     </section>
 
