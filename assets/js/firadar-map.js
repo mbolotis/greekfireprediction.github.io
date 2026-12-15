@@ -1,5 +1,6 @@
 /* FiRadar map: draws risk.json (written by exec_map.py) with Leaflet.
-   map.html?lang=en for English, &embed=1 inside the landing page. */
+   map.html?lang=en for English, &embed=1 inside the landing page,
+   &date=YYYY-MM-DD for one of the past forecasts kept in history/. */
 (function () {
   "use strict";
 
@@ -16,6 +17,8 @@
       forecastFor: "Πρόγνωση για",
       offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου) ο κίνδυνος ίσως να υπερεκτιμάται.",
       updated: "Ενημέρωση",
+      day: "Ημέρα",
+      near: { "1": "αύριο", "0": "σήμερα", "-1": "χθες" },
       areas: "περιοχές",
       hour: "Πιο επικίνδυνη ώρα",
       temp: "Θερμοκρασία",
@@ -34,6 +37,8 @@
       forecastFor: "Forecast for",
       offseason: "Outside the fire season (1 May – 31 October), the risk may be overestimated.",
       updated: "Updated",
+      day: "Day",
+      near: { "1": "tomorrow", "0": "today", "-1": "yesterday" },
       areas: "areas",
       hour: "Riskiest hour",
       temp: "Temperature",
@@ -118,12 +123,13 @@
     return '<div class="pop ' + a.level + '">' +
       "<h3>" + esc(name) + "</h3>" +
       '<span class="chip">' + esc(T.levels[a.level] + T.risk) + "</span>" +
-      "<dl>" +
+      // The oldest forecasts were kept without their weather values
+      (a.hour == null ? "" : "<dl>" +
       "<dt>" + T.hour + "</dt><dd>" + esc(a.hour) + "</dd>" +
       "<dt>" + T.temp + "</dt><dd>" + num(a.temp_c, 1) + " °C</dd>" +
       "<dt>" + T.wind + "</dt><dd>" + num(a.wind_kmh) + " km/h</dd>" +
       "<dt>" + T.dew + "</dt><dd>" + num(a.dew_c, 1) + " °C</dd>" +
-      "</dl>" +
+      "</dl>") +
       '<div class="meter" role="img" aria-label="' + esc(T.level + ": " + T.levels[a.level]) + '">' + steps + "</div>" +
       "</div>";
   }
@@ -134,15 +140,67 @@
     m.hidden = false;
   }
 
-  fetch("risk.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(draw)
-    .catch(showError);
+  function getJson(url) {
+    return fetch(url, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  var fitted = false;
+  var current;                       // the latest forecast (risk.json)
+  var markers = L.layerGroup().addTo(map);
+  var daySelect = document.getElementById("day");
+  var days = document.getElementById("days");
+  if (embed && days) {
+    // The title panel is hidden there, so the menu floats on the map by itself
+    days.classList.add("panel");
+    document.body.appendChild(days);
+  }
+
+  getJson("risk.json").then(function (data) {
+    current = data;
+    draw(data);
+    return getJson("history/index.json").then(function (index) {
+      var past = (index.dates || []).filter(function (d) { return d < data.forecast_date; }).slice(0, 7);
+      if (past.length && days) addDays([data.forecast_date].concat(past));
+    }).catch(function () { /* no history: the map works without the menu */ });
+  }).catch(showError);
+
+  // Day menu: the current forecast and up to 7 past ones
+  function addDays(dates) {
+    var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date());
+    var fmt = new Intl.DateTimeFormat(T.locale, { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Athens" });
+    dates.forEach(function (d) {
+      var diff = Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
+      var near = T.near[diff];
+      daySelect.add(new Option(fmt.format(new Date(d + "T12:00:00Z")) + (near ? " · " + near : ""), d));
+    });
+    daySelect.addEventListener("change", function () { showDay(daySelect.value); });
+    days.hidden = false;
+    var wanted = params.get("date");
+    if (dates.indexOf(wanted) > 0) { daySelect.value = wanted; showDay(wanted); }
+    else fit();   // the menu made the title panel taller
+  }
+
+  function showDay(date) {
+    var isPast = date !== current.forecast_date;
+    (isPast ? getJson("history/" + date + ".json") : Promise.resolve(current)).then(function (data) {
+      if (daySelect.value !== date) return;   // another day was picked meanwhile
+      document.getElementById("message").hidden = true;
+      days.classList.toggle("past", isPast);
+      draw(data);
+      // The landing page shows the same day in the card next to the map
+      if (embed && window.parent !== window) {
+        window.parent.postMessage({ type: "firadar-day", data: data, past: isPast }, location.origin);
+      }
+    }).catch(function () { if (daySelect.value === date) showError(); });
+  }
 
   function draw(data) {
     var areas = (data.areas || []).filter(function (a) { return COLOR[a.level]; });
     if (!areas.length) return showError();
 
+    map.closePopup();
+    markers.clearLayers();
     // Lowest risk first, so higher-risk markers sit on top
     areas.sort(function (a, b) { return ORDER.indexOf(b.level) - ORDER.indexOf(a.level); });
     areas.forEach(function (a) {
@@ -155,7 +213,7 @@
         fillColor: COLOR[a.level],
         fillOpacity: 0.95,
         className: "fr-marker"
-      }).addTo(map);
+      }).addTo(markers);
       marker.bindTooltip(esc(name) + '<span class="lvl">' + esc(T.levels[a.level] + T.risk) + "</span>",
         { className: "fr-tip", direction: "top", offset: [0, -r], opacity: 1 });
       marker.bindPopup(popupHtml(a), {
@@ -178,17 +236,16 @@
       " · " + areas.length + " " + T.areas;
     // Outside the fire season (1 May – 31 October) the model overstates risk
     var month = parseInt(data.forecast_date.slice(5, 7), 10);
-    if (month < 5 || month > 10) {
-      var off = document.getElementById("offseason");
-      off.textContent = T.offseason;
-      off.hidden = false;
-    }
+    var off = document.getElementById("offseason");
+    off.textContent = T.offseason;
+    off.hidden = month >= 5 && month <= 10;
     document.getElementById("title").hidden = false;
 
     // Legend with counts
     var counts = {};
     areas.forEach(function (a) { counts[a.level] = (counts[a.level] || 0) + 1; });
     var list = document.getElementById("legend-list");
+    list.textContent = "";
     ORDER.forEach(function (k) {
       var li = document.createElement("li");
       li.className = k + (counts[k] ? "" : " zero");
@@ -196,6 +253,6 @@
       list.appendChild(li);
     });
     document.getElementById("legend").hidden = false;
-    fit();
+    if (data === current && !fitted) { fitted = true; fit(); }   // keep the visitor's view when the day changes
   }
 })();

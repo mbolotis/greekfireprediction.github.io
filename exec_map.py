@@ -2,7 +2,8 @@
 
 For each area, fetch tomorrow's hourly forecast (07:00-18:00) from WeatherAPI,
 run the neural network on every hour and keep the highest risk. map.html and
-the landing page read risk.json and draw the map and summary from it.
+the landing page read risk.json and draw the map and summary from it. A copy
+goes to history/ (see risk_history.py), which keeps the last 7 days.
 
 Requires the WEATHERAPI_KEY environment variable (a GitHub Actions secret in CI).
 Exits with an error, without touching risk.json, if too many areas fail.
@@ -18,6 +19,8 @@ import requests
 import tensorflow as tf
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+import risk_history
 
 API_KEY = os.getenv("WEATHERAPI_KEY", "").strip()
 if not API_KEY:
@@ -248,6 +251,7 @@ def main():
     }
     with open(OUTPUT, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
+    risk_history.save(result)
     print(f"Saved {OUTPUT}: {len(areas)}/{len(names)} areas, forecast for {result['forecast_date']}")
 
 

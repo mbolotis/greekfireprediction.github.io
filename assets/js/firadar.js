@@ -48,7 +48,20 @@
     .then(render)
     .catch(function () { /* keep the static legend (e.g. when opened as a file) */ });
 
-  function render(data) {
+  // The visitor picked another day in the map's menu: show it here too
+  var frame = document.querySelector(".map-card iframe");
+  var open = document.querySelector(".map-open");
+  var openHref = open && open.getAttribute("href");
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin) return;
+    if (!e.data || e.data.type !== "firadar-day") return;
+    render(e.data.data, e.data.past);
+    if (open) {
+      open.href = openHref + (e.data.past ? (openHref.indexOf("?") < 0 ? "?" : "&") + "date=" + e.data.data.forecast_date : "");
+    }
+  });
+
+  function render(data, past) {
     var areas = (data.areas || []).filter(function (a) { return LABELS[a.level]; });
     if (!areas.length) return;
 
@@ -84,7 +97,7 @@
 
     // Mark tomorrow's highest level on the risk scale (centre of its segment)
     var pin = document.getElementById("scale-pin");
-    if (pin) {
+    if (pin && pin.hidden && !past) {
       var top = areas[0];
       // Phones get a shorter lead-in so the label fits on one line
       pin.textContent = "";
@@ -128,11 +141,11 @@
     var off = summary.querySelector(".offseason");
     if (off && data.forecast_date) {
       var month = parseInt(data.forecast_date.slice(5, 7), 10);
-      if (month < 5 || month > 10) {
-        off.querySelector("span").textContent = TEXT.offseason;
-        off.hidden = false;
-      }
+      off.querySelector("span").textContent = TEXT.offseason;
+      off.hidden = month >= 5 && month <= 10;
     }
+    var pastNote = summary.querySelector(".past-note");
+    if (pastNote) pastNote.hidden = !past;
 
     // Hero title: the forecast date, e.g. "για τις 15 Δεκεμβρίου 2026"
     var heroDate = document.querySelector("[data-hero-date]");

@@ -26,7 +26,7 @@ The model can be used in real-time to provide a risk level of fire incident
 
 - NumPy and Pandas: For data processing
 - Sklearn, Tensoflow, Keras: To implements the various machine learning algorithms
-- Leaflet: To show the results on an interactive map (map.html reads risk.json)
+- Leaflet: To show the results on an interactive map (map.html reads risk.json, and history/ for the forecasts of the last 7 days)
 - BeautifulSoup and Requests: For the web-scraping process
 - GitHub Pages host the web application 
 - GitHub Actions perform the Continuous integration (CI) by updating the map every 6 hours (needs a `WEATHERAPI_KEY` repository secret) 
