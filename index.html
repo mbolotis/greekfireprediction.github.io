@@ -180,9 +180,10 @@
     <section class="stats" aria-label="Το FiRadar με αριθμούς">
       <div class="wrap">
         <ul>
-          <li><span class="num" data-total>47</span><span class="lbl">περιοχές σε όλη την Ελλάδα</span></li>
-          <li><span class="num">6</span><span class="lbl">ώρες ανάμεσα στις ενημερώσεις</span></li>
-          <li><span class="num">5</span><span class="lbl">επίπεδα κινδύνου, από πολύ χαμηλό έως πολύ υψηλό</span></li>
+          <li><span class="num">20</span><span class="lbl">χρόνια δεδομένων καιρού και πυρκαγιών, <span class="nowrap">2000–2019</span></span></li>
+          <li><span class="num">200.000+</span><span class="lbl">καταγραφές πυρκαγιών από όλη την Ελλάδα</span></li>
+          <li><span class="num">8<small>εκατ.+</small></span><span class="lbl">μετρήσεις από μετεωρολογικούς σταθμούς</span></li>
+          <li><span class="num" data-total>47</span><span class="lbl">περιοχές με νέα πρόγνωση κάθε 6&nbsp;ώρες</span></li>
         </ul>
       </div>
     </section>
@@ -192,10 +193,38 @@
         <div class="section-head split">
           <div>
             <p class="kicker">Πώς λειτουργεί</p>
-            <h2 id="how-title">Από την πρόγνωση καιρού στον χάρτη</h2>
+            <h2 id="how-title">20 χρόνια δεδομένων πίσω από κάθε πρόγνωση</h2>
           </div>
-          <p>Κάθε ενημέρωση εκτελείται αυτόματα, από τη λήψη της πρόγνωσης μέχρι τη δημοσίευση του χάρτη, χωρίς ανθρώπινη παρέμβαση.</p>
+          <p>Για να εκτιμήσει το αύριο, το FiRadar έμαθε πρώτα από το παρελθόν: ποιες καιρικές συνθήκες επικρατούσαν την ώρα που ξεσπούσαν οι φωτιές στην Ελλάδα.</p>
         </div>
+        <h3 class="phase">Πώς χτίστηκε το μοντέλο</h3>
+        <ol class="pipeline">
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-database"></i></span>
+            <h3>Συλλογή</h3>
+            <p>Συγκεντρώθηκαν πάνω από 200.000 καταγραφές πυρκαγιών και ωριαία δεδομένα καιρού δύο δεκαετιών, από διαφορετικές πηγές και μορφές.</p>
+            <span class="tag">2000–2019</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-link"></i></span>
+            <h3>Αντιστοίχιση</h3>
+            <p>Κάθε νομός συνδέθηκε με έναν κοντινό μετεωρολογικό σταθμό και κάθε φωτιά με τον καιρό της ώρας που ξεκίνησε.</p>
+            <span class="tag">33 σταθμοί · ώρα προς ώρα</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-filter"></i></span>
+            <h3>Καθαρισμός</h3>
+            <p>Από εκατομμύρια μετρήσεις κρατήθηκαν μόνο όσες είχαν έγκυρη θερμοκρασία, άνεμο και υγρασία.</p>
+            <span class="tag">Έλεγχος ποιότητας</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
+            <h3>Εκπαίδευση</h3>
+            <p>Δοκιμάστηκαν πέντε διαφορετικοί αλγόριθμοι μηχανικής μάθησης. Ο χάρτης χρησιμοποιεί το νευρωνικό δίκτυο.</p>
+            <span class="tag">5 αλγόριθμοι</span>
+          </li>
+        </ol>
+        <h3 class="phase">Τι γίνεται σε κάθε ενημέρωση</h3>
         <ol class="pipeline">
           <li>
             <span class="node" aria-hidden="true"><i class="fas fa-cloud-sun"></i></span>
@@ -264,7 +293,7 @@
           <dl class="spec">
             <div><dt>Τι λαμβάνει υπόψη</dt><dd>Θερμοκρασία, ταχύτητα ανέμου και υγρασία του αέρα</dd></div>
             <div><dt>Πρόγνωση καιρού</dt><dd>Ωριαία πρόγνωση για την επόμενη ημέρα</dd></div>
-            <div><dt>Μοντέλο</dt><dd>Μηχανική μάθηση, εκπαιδευμένη σε ιστορικά περιστατικά δασικών πυρκαγιών στην Ελλάδα</dd></div>
+            <div><dt>Μοντέλο</dt><dd>Νευρωνικό δίκτυο, εκπαιδευμένο σε περιστατικά πυρκαγιών στην Ελλάδα και στον καιρό της ώρας που ξεκίνησαν (2000–2019)</dd></div>
             <div><dt>Περιοχές</dt><dd><span data-total>47</span> περιοχές σε όλη τη χώρα</dd></div>
             <div><dt>Ενημέρωση</dt><dd>Αυτόματη, κάθε 6 ώρες</dd></div>
           </dl>

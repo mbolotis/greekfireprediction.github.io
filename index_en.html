@@ -180,9 +180,10 @@
     <section class="stats" aria-label="FiRadar in numbers">
       <div class="wrap">
         <ul>
-          <li><span class="num" data-total>47</span><span class="lbl">areas across Greece</span></li>
-          <li><span class="num">6</span><span class="lbl">hours between updates</span></li>
-          <li><span class="num">5</span><span class="lbl">risk levels, from very low to very high</span></li>
+          <li><span class="num">20</span><span class="lbl">years of weather and fire data, <span class="nowrap">2000–2019</span></span></li>
+          <li><span class="num">200,000+</span><span class="lbl">fire records from all over Greece</span></li>
+          <li><span class="num">8<small>M+</small></span><span class="lbl">weather station measurements</span></li>
+          <li><span class="num" data-total>47</span><span class="lbl">areas with a new forecast every 6&nbsp;hours</span></li>
         </ul>
       </div>
     </section>
@@ -192,10 +193,38 @@
         <div class="section-head split">
           <div>
             <p class="kicker">How it works</p>
-            <h2 id="how-title">From weather forecast to map</h2>
+            <h2 id="how-title">20 years of data behind every forecast</h2>
           </div>
-          <p>Every update runs automatically, from fetching the forecast to publishing the map, with no manual steps.</p>
+          <p>To estimate tomorrow, FiRadar first learned from the past: what the weather was like at the hour fires broke out in Greece.</p>
         </div>
+        <h3 class="phase">How the model was built</h3>
+        <ol class="pipeline">
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-database"></i></span>
+            <h3>Collecting</h3>
+            <p>We gathered more than 200,000 fire records and two decades of hourly weather data, from different sources and formats.</p>
+            <span class="tag">2000–2019</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-link"></i></span>
+            <h3>Matching</h3>
+            <p>Each prefecture was linked to a nearby weather station, and each fire to the weather at the hour it started.</p>
+            <span class="tag">33 stations · hour by hour</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-filter"></i></span>
+            <h3>Cleaning</h3>
+            <p>Out of millions of measurements, only those with valid temperature, wind and humidity were kept.</p>
+            <span class="tag">Quality checks</span>
+          </li>
+          <li>
+            <span class="node" aria-hidden="true"><i class="fas fa-project-diagram"></i></span>
+            <h3>Training</h3>
+            <p>Five different machine learning algorithms were tried. The map uses the neural network.</p>
+            <span class="tag">5 algorithms</span>
+          </li>
+        </ol>
+        <h3 class="phase">What happens at every update</h3>
         <ol class="pipeline">
           <li>
             <span class="node" aria-hidden="true"><i class="fas fa-cloud-sun"></i></span>
@@ -264,7 +293,7 @@
           <dl class="spec">
             <div><dt>What it considers</dt><dd>Temperature, wind speed and air humidity</dd></div>
             <div><dt>Weather forecast</dt><dd>Hourly forecast for the following day</dd></div>
-            <div><dt>Model</dt><dd>Machine learning, trained on historical wildfire incidents in Greece</dd></div>
+            <div><dt>Model</dt><dd>Neural network, trained on fire incidents in Greece and the weather at the hour they started (2000–2019)</dd></div>
             <div><dt>Areas</dt><dd><span data-total>47</span> areas across the country</dd></div>
             <div><dt>Updates</dt><dd>Automatic, every 6 hours</dd></div>
           </dl>
