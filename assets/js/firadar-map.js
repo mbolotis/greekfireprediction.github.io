@@ -1,5 +1,5 @@
 /* FiRadar map: colours the areas of assets/data/areas.json by the risk levels
-   in risk.json (written by exec_map.py), with Leaflet and no basemap.
+   in risk.json (written by exec_map.py), over a terrain image, with Leaflet.
    map.html?lang=en for English, &embed=1 inside the landing page,
    &date=YYYY-MM-DD for one of the past forecasts kept in history/. */
 (function () {
@@ -20,7 +20,9 @@
       updated: "Ενημέρωση",
       day: "Ημέρα",
       noData: "Χωρίς δεδομένα",
-      credit: "Όρια περιοχών κατά προσέγγιση · ",
+      credit: "Όρια περιοχών κατά προσέγγιση: ",
+      terrain: "Ανάγλυφο: ",
+      seas: ["Ιόνιο Πέλαγος", "Αιγαίο Πέλαγος", "Κρητικό Πέλαγος"],
       near: { "1": "αύριο", "0": "σήμερα", "-1": "χθες" },
       areas: "περιοχές",
       hour: "Πιο επικίνδυνη ώρα",
@@ -42,7 +44,9 @@
       updated: "Updated",
       day: "Day",
       noData: "No data",
-      credit: "Approximate area borders · ",
+      credit: "Approximate area borders: ",
+      terrain: "Terrain: ",
+      seas: ["Ionian Sea", "Aegean Sea", "Sea of Crete"],
       near: { "1": "tomorrow", "0": "today", "-1": "yesterday" },
       areas: "areas",
       hour: "Riskiest hour",
@@ -77,13 +81,20 @@
     scrollWheelZoom: false,
     dragging: !(embed && L.Browser.mobile),
     tap: !L.Browser.mobile || !embed,
-    maxBounds: GREECE.pad(0.6),
+    maxBounds: GREECE.pad(1.3),   // popups near the edge need this room to clear the panels
     attributionControl: true
   });
   L.control.zoom({ position: "topright" }).addTo(map);
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution(T.credit +
     '<a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>');
+  map.attributionControl.addAttribution(T.terrain +
+    '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>');
+
+  // Terrain and sea depth (utilities/build_relief.py prints these bounds)
+  map.createPane("relief").style.zIndex = 200;
+  L.imageOverlay("assets/img/relief.webp", [[33.13755, 16.875], [43.06889, 30.9375]],
+    { pane: "relief", interactive: false, alt: "" }).addTo(map);
 
   // Fit Greece in the space the floating panels leave free, then let the
   // visitor zoom one step in and one step out from there
@@ -200,6 +211,16 @@
     else fit();   // the menu made the title panel taller
   }
 
+  // The landing page asks for an area picked in its "highest risk" list
+  window.addEventListener("message", function (e) {
+    if (!embed || e.source !== window.parent || e.origin !== location.origin) return;
+    if (!e.data || e.data.type !== "firadar-area" || !areaLayer) return;
+    areaLayer.eachLayer(function (shape) {
+      var at = shape.feature.properties.label;
+      if (shape.feature.properties.id === e.data.id) shape.openPopup([at[1], at[0]]);
+    });
+  });
+
   function showDay(date) {
     var isPast = date !== current.forecast_date;
     (isPast ? getJson("history/" + date + ".json") : Promise.resolve(current)).then(function (data) {
@@ -214,20 +235,25 @@
     }).catch(function () { if (daySelect.value === date) showError(); });
   }
 
-  var BORDER = { color: "#fff", weight: 1.2 };
+  var BORDER = { color: "#fff", weight: 1.1, opacity: .9 };
+
+  function seaName(text, at) {
+    L.marker(at, {
+      pane: "names", interactive: false, keyboard: false,
+      icon: L.divIcon({ className: "fr-sea", html: "<span>" + esc(text).replace(" ", "<br>") + "</span>", iconSize: [0, 0] })
+    }).addTo(map);
+  }
 
   function addAreas(geo) {
-    // A soft rim along the coast, under the areas
-    map.createPane("coast").style.zIndex = 350;
-    L.geoJSON(geo, {
-      pane: "coast", interactive: false,
-      style: { color: "#c9d6dd", weight: 7, opacity: 1, fill: false, lineJoin: "round" }
-    }).addTo(map);
-
-    map.createPane("islets").style.zIndex = 420;
+    // The colours are multiplied with the terrain below, so it shows through;
+    // the borders are drawn on top, in a pane of their own
+    map.getPane("overlayPane").classList.add("fr-tint");
+    map.createPane("borders").style.zIndex = 430;
     map.createPane("names").style.zIndex = 450;
+    [[37.35, 19.75], [38.3, 25.1], [35.95, 25.0]].forEach(function (at, i) { seaName(T.seas[i], at); });
+
     areaLayer = L.geoJSON(geo, {
-      style: { color: BORDER.color, weight: BORDER.weight, fillOpacity: 1, lineJoin: "round", className: "fr-area" },
+      style: { weight: 1.2, fillOpacity: 1, lineJoin: "round", className: "fr-area" },
       onEachFeature: function (feature, shape) {
         shape.bindTooltip("", { className: "fr-tip", sticky: true, direction: "top", offset: [0, -8], opacity: 1 });
         shape.on("mouseover", function () { highlight(shape, true); });
@@ -235,15 +261,18 @@
         shape.on("popupopen", function () { shape.closeTooltip(); shape.picked = true; highlight(shape, true); });
         shape.on("popupclose", function () { shape.picked = false; highlight(shape, false); });
 
-        // Small islands again on top, outlined in their own colour: the white
-        // border would cover most of them
-        var small = feature.geometry.coordinates.filter(function (c) {
+        // No white border on small islands: it would cover most of them
+        var small = [], large = [];
+        feature.geometry.coordinates.forEach(function (c) {
           var b = L.latLngBounds(L.GeoJSON.coordsToLatLngs(c[0]));
-          return (b.getEast() - b.getWest()) * (b.getNorth() - b.getSouth()) < 0.06;
+          ((b.getEast() - b.getWest()) * (b.getNorth() - b.getSouth()) < 0.06 ? small : large).push(c);
         });
-        shape.islets = L.geoJSON({ type: "MultiPolygon", coordinates: small }, {
-          pane: "islets", interactive: false, style: { weight: 1.2, fillOpacity: 1, lineJoin: "round" }
-        }).addTo(map);
+        var line = function (polygons, style) {
+          return L.geoJSON({ type: "MultiPolygon", coordinates: polygons },
+            { pane: "borders", interactive: false, style: L.extend({ fill: false, lineJoin: "round" }, style) }).addTo(map);
+        };
+        shape.border = line(large, BORDER);
+        shape.islets = line(small, { color: "#1f1a16", weight: 1.4, opacity: 0 });
 
         var at = feature.properties.label;
         var name = L.marker([at[1], at[0]], {
@@ -275,10 +304,9 @@
 
   function highlight(shape, on) {
     on = on || shape.picked;
-    shape.setStyle(on ? { color: "#1f1a16", weight: 2.2 } : BORDER);
-    shape.islets.setStyle({ color: on ? "#1f1a16" : shape.options.fillColor });
-    // Not while it has the focus: moving the node in the page would drop it
-    if (on && document.activeElement !== shape.getElement()) shape.bringToFront();
+    shape.border.setStyle(on ? { color: "#1f1a16", weight: 2.4, opacity: 1 } : BORDER);
+    shape.islets.setStyle({ opacity: on ? 1 : 0 });
+    if (on) shape.border.bringToFront();
   }
 
   function paint(shape, a) {
@@ -286,8 +314,7 @@
     var level = a ? T.levels[a.level] + T.risk : T.noData;
     shape.area = a;
     var fill = a ? COLOR[a.level] : "#d9d4cc";
-    shape.setStyle({ fillColor: fill });
-    shape.islets.setStyle({ color: fill, fillColor: fill });
+    shape.setStyle({ fillColor: fill, color: fill });
     shape.setTooltipContent(esc(name) + '<span class="lvl">' + esc(level) + "</span>");
     shape.getElement().setAttribute("aria-label", (name ? name + ": " : "") + level);
     shape.nameText.textContent = name;
@@ -295,10 +322,18 @@
     if (a) {
       shape.bindPopup(popupHtml(a), {
         closeButton: true,
-        autoPanPaddingTopLeft: embed ? [20, 64] : [20, 170],   // keep clear of the panels
         autoPanPaddingBottomRight: [20, 20]
       });
+      // Read when the popup opens, because the panel changes height
+      Object.defineProperty(shape.getPopup().options, "autoPanPaddingTopLeft",
+        { get: function () { return [20, panelHeight()]; } });
     }
+  }
+
+  // Room that popups leave at the top for the floating panels
+  function panelHeight() {
+    if (embed) return 64;
+    return window.innerWidth <= 560 ? document.getElementById("title").offsetHeight + 24 : 170;
   }
 
   // Show the names that fit without touching: highest risk first, then largest
@@ -314,6 +349,13 @@
       });
       s.nameText.style.visibility = free ? "" : "hidden";
       if (free) taken.push(b);
+    });
+    document.querySelectorAll(".fr-sea span").forEach(function (n) {
+      var b = n.getBoundingClientRect();
+      var free = taken.every(function (t) {
+        return b.right + 2 < t.left || b.left - 2 > t.right || b.bottom < t.top || b.top > t.bottom;
+      });
+      n.style.visibility = free ? "" : "hidden";
     });
   }
 

@@ -5,16 +5,18 @@
   --muted: #6f655c;
   --line: #e6ddd1;
   --ember: #c2410c;
-  --r-very-low: #3f9d5a;
-  --r-low: #a3c94a;
-  --r-medium: #f2b632;
-  --r-high: #e8692c;
-  --r-very-high: #c0262d;
+  --r-very-low: #7fb48c;
+  --r-low: #c5d98a;
+  --r-medium: #f6d37a;
+  --r-high: #ea6a2a;
+  --r-very-high: #b5121f;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #e9eef2; }
-#map { position: absolute; inset: 0; background: #e4ecf0; }
+#map { position: absolute; inset: 0; background: #c3d6e0; }
+.leaflet-relief-pane img { pointer-events: none; }
+.fr-tint { mix-blend-mode: multiply; }
 
 /* Floating panels */
 .panel {
@@ -102,6 +104,11 @@ body.embed .legend { display: none; } /* the summary card next to it has the sam
   .legend li { font-size: 12px; gap: 7px; }
 }
 
+/* Sea names */
+.fr-sea span {
+  position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap;
+  font: italic 500 12px/1.45 "Commissioner", Georgia, serif; letter-spacing: .14em; color: #6b8fa5; opacity: .9;
+}
 /* Area names */
 .fr-name span {
   position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
@@ -110,4 +117,4 @@ body.embed .legend { display: none; } /* the summary card next to it has the sam
 }
 .fr-area { transition: fill .25s; }
 .fr-area:focus { outline: none; } /* the dark border shows the focus */
-@media (max-width: 560px) { .fr-name span { font-size: 10.5px; } }
+@media (max-width: 560px) { .fr-name span { font-size: 10.5px; } .fr-sea span { font-size: 10px; } }

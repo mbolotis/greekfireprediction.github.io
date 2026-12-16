@@ -12,9 +12,9 @@
     en: { "very-high": "Very high", "high": "High", "medium": "Medium", "low": "Low", "very-low": "Very low" }
   }[lang];
   var TEXT = {
-    el: { past: "Παλαιότερη πρόβλεψη", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
+    el: { past: "Παλαιότερη πρόβλεψη", show: "Δείτε την στον χάρτη", updated: "Τελευταία ενημέρωση:", highest: "Υψηλότερο επίπεδο αύριο", highestShort: "Αύριο",
       offseason: "Εκτός αντιπυρικής περιόδου (1 Μαΐου – 31 Οκτωβρίου) ο κίνδυνος ίσως να υπερεκτιμάται." },
-    en: { past: "Past forecast", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
+    en: { past: "Past forecast", show: "Show on the map", updated: "Last updated:", highest: "Tomorrow's highest level", highestShort: "Tomorrow",
       offseason: "Outside the fire season (1 May – 31 October), the risk may be overestimated." }
   }[lang];
 
@@ -60,6 +60,14 @@
       open.href = openHref + (e.data.past ? (openHref.indexOf("?") < 0 ? "?" : "&") + "date=" + e.data.data.forecast_date : "");
     }
   });
+
+  // Open an area of the list on the map
+  function showArea(id) {
+    if (!frame) return;
+    var box = frame.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) frame.parentElement.scrollIntoView({ block: "nearest" });
+    frame.contentWindow.postMessage({ type: "firadar-area", id: id }, location.origin);
+  }
 
   function render(data, past) {
     var areas = (data.areas || []).filter(function (a) { return LABELS[a.level]; });
@@ -129,7 +137,11 @@
       list.textContent = "";
       areas.slice(0, 5).forEach(function (a) {
         var li = el("li");
-        li.appendChild(el("span", "", lang === "el" ? a.name_el : a.name_en));
+        var name = el("button", "area", lang === "el" ? a.name_el : a.name_en);
+        name.type = "button";
+        name.title = TEXT.show;
+        name.addEventListener("click", function () { showArea(a.id); });
+        li.appendChild(name);
         li.appendChild(el("span", "chip " + a.level, riskLabel(a.level)));
         list.appendChild(li);
       });

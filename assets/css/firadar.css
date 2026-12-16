@@ -13,11 +13,11 @@
   --night: #1c1714;
 
   /* Risk colours (same as assets/css/firadar-map.css) */
-  --r-very-low: #3f9d5a;
-  --r-low: #a3c94a;
-  --r-medium: #f2b632;
-  --r-high: #e8692c;
-  --r-very-high: #c0262d;
+  --r-very-low: #7fb48c;
+  --r-low: #c5d98a;
+  --r-medium: #f6d37a;
+  --r-high: #ea6a2a;
+  --r-very-high: #b5121f;
 
   --radius: 14px;
   --shadow: 0 1px 2px rgba(31, 26, 22, .06), 0 8px 24px rgba(31, 26, 22, .06);
@@ -129,10 +129,12 @@ a:hover { color: var(--ember); }
 .top ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .top li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .top li:last-child { border-bottom: 0; }
+.top .area { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; flex: 1; }
+.top .area:hover { color: var(--ember); text-decoration: underline; text-underline-offset: 3px; }
 .chip { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; color: var(--ink); }
 .chip.very-low { background: #dcefe2; } .chip.low { background: #edf5d6; }
 .chip.medium { background: #fdf0cf; } .chip.high { background: #fbe0d0; color: #7a2e0b; }
-.chip.very-high { background: #c0262d; color: #fff; }
+.chip.very-high { background: #b5121f; color: #fff; }
 .summary .stamp { display: flex; align-items: center; gap: 8px; margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .summary .stamp[hidden] { display: none; }
 .summary .offseason:not([hidden]) + .stamp { margin-top: 0; padding-top: 0; border-top: 0; }
