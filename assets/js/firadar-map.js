@@ -72,7 +72,7 @@
   document.getElementById("map").setAttribute("aria-label", T.region);
   document.getElementById("legend").setAttribute("aria-label", T.legend);
   document.title = "FiRadar · " + T.title;
-  document.querySelector(".brand").href = lang === "en" ? "index_en.html" : "index.html";
+  document.querySelector(".brand").href = lang === "en" ? "index_en.html" : "./";
 
   var GREECE = L.latLngBounds([34.85, 19.4], [41.75, 28.25]);
   var map = L.map("map", {
