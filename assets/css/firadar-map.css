@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { font-family: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #e9eef2; }
-#map { position: absolute; inset: 0; background: #d6dadd; }
+#map { position: absolute; inset: 0; background: #e4ecf0; }
 
 /* Floating panels */
 .panel {
@@ -102,8 +102,12 @@ body.embed .legend { display: none; } /* the summary card next to it has the sam
   .legend li { font-size: 12px; gap: 7px; }
 }
 
-/* Quiet, light basemap so the risk colours stand out */
-/* Filter each tile, not the layer: a layer-wide filter shows seams at fractional zoom */
-.fr-tiles .leaflet-tile { filter: grayscale(.85) contrast(.88) brightness(1.06); }
-/* Hide hairline seams between tiles at fractional zoom levels (Chromium) */
-img.leaflet-tile { outline: 1px solid transparent; }
+/* Area names */
+.fr-name span {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  font: 600 12px/1.15 "Commissioner", system-ui, sans-serif; color: #2a231d; letter-spacing: -.005em;
+  text-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 4px rgba(255, 255, 255, .8), 0 0 4px rgba(255, 255, 255, .6);
+}
+.fr-area { transition: fill .25s; }
+.fr-area:focus { outline: none; } /* the dark border shows the focus */
+@media (max-width: 560px) { .fr-name span { font-size: 10.5px; } }

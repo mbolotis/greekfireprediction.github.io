@@ -98,10 +98,11 @@ QUERY_OVERRIDES = {
     "NEA ANCHIALOS": "39.28015,22.81819",
 }
 
-# Names shown on the map: (English, Greek).
+# Names shown on the map: (English, Greek). Some areas cover a whole regional
+# unit (see utilities/build_areas.py) and carry its name, not the point's.
 NAMES = {
     "AGRINIO": ("Agrinio", "Αγρίνιο"), "ALIARTOS": ("Aliartos", "Αλίαρτος"),
-    "ANDRAVIDA": ("Andravida", "Ανδραβίδα"), "ARTA": ("Arta", "Άρτα"),
+    "ANDRAVIDA": ("Ilia", "Ηλεία"), "ARTA": ("Arta", "Άρτα"),
     "ATTICA": ("Attica", "Αττική"), "THESSALONIKI": ("Thessaloniki", "Θεσσαλονίκη"),
     "CHANIA": ("Chania", "Χανιά"), "CHIOS": ("Chios", "Χίος"),
     "PAROS": ("Cyclades", "Κυκλάδες"), "DRAMA": ("Drama", "Δράμα"),
@@ -116,15 +117,15 @@ NAMES = {
     "KILKIS": ("Kilkis", "Κιλκίς"), "KOMOTINI": ("Komotini", "Κομοτηνή"),
     "KOS": ("Kos", "Κως"), "KOZANI": ("Kozani", "Κοζάνη"), "LAMIA": ("Lamia", "Λαμία"),
     "LARISA": ("Larisa", "Λάρισα"), "LEFKADA": ("Lefkada", "Λευκάδα"),
-    "METHONI": ("Methoni", "Μεθώνη"), "MYTILINI": ("Mytilene", "Μυτιλήνη"),
-    "NAFPLIO": ("Nafplio", "Ναύπλιο"), "NEA ANCHIALOS": ("Nea Anchialos", "Νέα Αγχίαλος"),
+    "METHONI": ("Messinia", "Μεσσηνία"), "MYTILINI": ("Mytilene", "Μυτιλήνη"),
+    "NAFPLIO": ("Nafplio", "Ναύπλιο"), "NEA ANCHIALOS": ("Magnesia", "Μαγνησία"),
     "PATRA": ("Achaia", "Αχαΐα"), "PREVEZA": ("Preveza", "Πρέβεζα"),
     "RETHYMNO": ("Rethymno", "Ρέθυμνο"), "TRIKALA": ("Trikala", "Τρίκαλα"),
     "TRIPOLI": ("Tripoli", "Τρίπολη"), "VEROIA": ("Veroia", "Βέροια"),
     "XANTHI": ("Xanthi", "Ξάνθη"), "ZAKYNTHOS": ("Zakynthos", "Ζάκυνθος"),
     "CHALKIDA": ("Chalkida", "Χαλκίδα"), "RHODES": ("Rhodes", "Ρόδος"),
     "SERRES": ("Serres", "Σέρρες"), "ALEXANDROUPOLI": ("Alexandroupoli", "Αλεξανδρούπολη"),
-    "KOSMAS": ("Kosmas", "Κοσμάς"),
+    "KOSMAS": ("Laconia", "Λακωνία"),
 }
 
 # (upper bound of the model score, level key), checked in order.
