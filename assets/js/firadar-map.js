@@ -317,7 +317,7 @@
     shape.setStyle({ fillColor: fill, color: fill });
     shape.setTooltipContent(esc(name) + '<span class="lvl">' + esc(level) + "</span>");
     shape.getElement().setAttribute("aria-label", (name ? name + ": " : "") + level);
-    shape.nameText.textContent = name;
+    shape.nameText.textContent = name.replace(/^(\S+) (?=\S)/, "$1\n");   // long titles take two lines
     shape.unbindPopup();
     if (a) {
       shape.bindPopup(popupHtml(a), {

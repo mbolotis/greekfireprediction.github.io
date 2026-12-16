@@ -98,33 +98,33 @@ QUERY_OVERRIDES = {
     "NEA ANCHIALOS": "39.28015,22.81819",
 }
 
-# Names shown on the map: (English, Greek). Some areas cover a whole regional
-# unit (see utilities/build_areas.py) and carry its name, not the point's.
+# Names shown on the map: (English, Greek). Titles describe the whole area
+# (see utilities/build_areas.py), not the town of the forecast point.
 NAMES = {
-    "AGRINIO": ("Agrinio", "Αγρίνιο"), "ALIARTOS": ("Aliartos", "Αλίαρτος"),
-    "ANDRAVIDA": ("Ilia", "Ηλεία"), "ARTA": ("Arta", "Άρτα"),
+    "AGRINIO": ("Aetolia-Acarnania", "Αιτωλοακαρνανία"), "ALIARTOS": ("Boeotia", "Βοιωτία"),
+    "ANDRAVIDA": ("Ilia", "Ηλεία"), "ARTA": ("South Epirus", "Νότια Ήπειρος"),
     "ATTICA": ("Attica", "Αττική"), "THESSALONIKI": ("Thessaloniki", "Θεσσαλονίκη"),
-    "CHANIA": ("Chania", "Χανιά"), "CHIOS": ("Chios", "Χίος"),
+    "CHANIA": ("Chania", "Χανιά"), "CHIOS": ("East Aegean", "Ανατολικό Αιγαίο"),
     "PAROS": ("Cyclades", "Κυκλάδες"), "DRAMA": ("Drama", "Δράμα"),
-    "EDESSA": ("Edessa", "Έδεσσα"), "ELEFSINA": ("Elefsina", "Ελευσίνα"),
-    "ORESTIADA": ("Orestiada", "Ορεστιάδα"), "FILIATES": ("Filiates", "Φιλιάτες"),
+    "EDESSA": ("Pella", "Πέλλα"), "ELEFSINA": ("Elefsina", "Ελευσίνα"),
+    "ORESTIADA": ("North Evros", "Βόρειος Έβρος"), "FILIATES": ("Thesprotia", "Θεσπρωτία"),
     "FLORINA": ("Florina", "Φλώρινα"), "GREVENA": ("Grevena", "Γρεβενά"),
-    "IRAKLEION": ("Heraklion", "Ηράκλειο"), "AGIOS NIKOLAOS": ("Agios Nikolaos", "Άγιος Νικόλαος"),
+    "IRAKLEION": ("Heraklion", "Ηράκλειο"), "AGIOS NIKOLAOS": ("Lasithi", "Λασίθι"),
     "IOANNINA": ("Ioannina", "Ιωάννινα"), "KARDITSA": ("Karditsa", "Καρδίτσα"),
-    "KARPENISI": ("Karpenisi", "Καρπενήσι"), "KASTORIA": ("Kastoria", "Καστοριά"),
-    "KATERINI": ("Katerini", "Κατερίνη"), "KAVALA": ("Kavala", "Καβάλα"),
+    "KARPENISI": ("Evrytania", "Ευρυτανία"), "KASTORIA": ("Kastoria", "Καστοριά"),
+    "KATERINI": ("Pieria", "Πιερία"), "KAVALA": ("Kavala", "Καβάλα"),
     "KEFALONIA": ("Kefalonia", "Κεφαλονιά"), "KERKYRA": ("Corfu", "Κέρκυρα"),
-    "KILKIS": ("Kilkis", "Κιλκίς"), "KOMOTINI": ("Komotini", "Κομοτηνή"),
-    "KOS": ("Kos", "Κως"), "KOZANI": ("Kozani", "Κοζάνη"), "LAMIA": ("Lamia", "Λαμία"),
+    "KILKIS": ("Kilkis", "Κιλκίς"), "KOMOTINI": ("Rhodope", "Ροδόπη"),
+    "KOS": ("North Dodecanese", "Βόρεια Δωδεκάνησα"), "KOZANI": ("Kozani", "Κοζάνη"), "LAMIA": ("Phthiotis", "Φθιώτιδα"),
     "LARISA": ("Larisa", "Λάρισα"), "LEFKADA": ("Lefkada", "Λευκάδα"),
-    "METHONI": ("Messinia", "Μεσσηνία"), "MYTILINI": ("Mytilene", "Μυτιλήνη"),
-    "NAFPLIO": ("Nafplio", "Ναύπλιο"), "NEA ANCHIALOS": ("Magnesia", "Μαγνησία"),
+    "METHONI": ("Messinia", "Μεσσηνία"), "MYTILINI": ("North Aegean", "Βόρειο Αιγαίο"),
+    "NAFPLIO": ("Argolis", "Αργολίδα"), "NEA ANCHIALOS": ("Magnesia", "Μαγνησία"),
     "PATRA": ("Achaia", "Αχαΐα"), "PREVEZA": ("Preveza", "Πρέβεζα"),
     "RETHYMNO": ("Rethymno", "Ρέθυμνο"), "TRIKALA": ("Trikala", "Τρίκαλα"),
-    "TRIPOLI": ("Tripoli", "Τρίπολη"), "VEROIA": ("Veroia", "Βέροια"),
+    "TRIPOLI": ("Arcadia", "Αρκαδία"), "VEROIA": ("Veroia", "Βέροια"),
     "XANTHI": ("Xanthi", "Ξάνθη"), "ZAKYNTHOS": ("Zakynthos", "Ζάκυνθος"),
-    "CHALKIDA": ("Chalkida", "Χαλκίδα"), "RHODES": ("Rhodes", "Ρόδος"),
-    "SERRES": ("Serres", "Σέρρες"), "ALEXANDROUPOLI": ("Alexandroupoli", "Αλεξανδρούπολη"),
+    "CHALKIDA": ("Evia", "Εύβοια"), "RHODES": ("South Dodecanese", "Νότια Δωδεκάνησα"),
+    "SERRES": ("Serres", "Σέρρες"), "ALEXANDROUPOLI": ("South Evros", "Νότιος Έβρος"),
     "KOSMAS": ("Laconia", "Λακωνία"),
 }
 
